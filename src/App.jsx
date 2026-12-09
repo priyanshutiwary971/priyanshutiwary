@@ -151,7 +151,7 @@ function PortfolioContent({ paper, onToggleTheme }) {
           <h2 id="highlight-title">My highlight reel</h2>
           <figure className="highlight-video">
             <video controls playsInline preload="none" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s highlight reel">
-              <source src="https://github.com/priyanshutiwary971/priyanshutiwary/releases/download/portfolio-media/hero.video.mp4" type="video/mp4" />
+              <source src="https://github.com/priyanshutiwary971/priyanshutiwary/releases/download/portfolio-media/hero-faststart.mp4" type="video/mp4" />
               Your browser does not support video playback.
             </video>
           </figure>
