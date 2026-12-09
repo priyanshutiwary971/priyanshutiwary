@@ -15,7 +15,7 @@ export function CtaBanner({ title, text, action, other, otherHref = '#highlight'
         </div>
         {notes.length > 0 && (
           <p className="dh-cta-note">
-            {notes.map((note, index) => <span key={note}>{index > 0 && <i aria-hidden="true" />}{note}</span>)}
+            {notes.map((note) => <span key={note}>{note}</span>)}
           </p>
         )}
       </div>

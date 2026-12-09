@@ -25,10 +25,30 @@ function BookingLink({ children, className = '', white = false }) {
 }
 
 function ThemeToggle({ paper, onToggle }) {
-  return <button className="theme-toggle" type="button" aria-label={paper ? 'Switch to Darkroom palette' : 'Switch to fibre paper palette'} aria-pressed={paper} onClick={onToggle}>{paper ? 'Darkroom' : 'Fibre paper'}</button>;
+  const isLight = paper;
+  return <button
+    className="theme-toggle"
+    type="button"
+    aria-label={`Switch to ${isLight ? 'dark' : 'light'} theme`}
+    aria-pressed={isLight}
+    title={`Switch to ${isLight ? 'dark' : 'light'} theme`}
+    onClick={onToggle}
+  >
+    {isLight ? (
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+        <path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14.1Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ) : (
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </svg>
+    )}
+  </button>;
 }
 
 function SiteHeader({ paper, onToggle }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   return <header className="site-header" id="top">
     <a className="wordmark" href="#top" aria-label="Eminelleviz home">Eminelleviz</a>
     <nav className="desktop-nav" aria-label="Main navigation">
@@ -41,8 +61,15 @@ function SiteHeader({ paper, onToggle }) {
       <BookingLink className="header-booking">Book a 15-minute call</BookingLink>
       <ThemeToggle paper={paper} onToggle={onToggle} />
     </div>
-    <details className="mobile-menu">
-      <summary>Menu</summary>
+    <details className="mobile-menu" onToggle={(event) => setMenuOpen(event.currentTarget.open)}>
+      <summary className="mobile-menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
+        <span className="visually-hidden">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+          <path d="M4 6.5h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17.5h16" />
+        </svg>
+      </summary>
       <nav aria-label="Main navigation">
         <a href="#highlight">Highlight reel</a>
         <a href="#services">Services</a>
@@ -95,7 +122,9 @@ function VideoBrowser() {
   const cards = (copy) => videoPlaceholders.map((number) => (
     <article className="video-placeholder" key={`${copy}-${number}`}>
       <span className="video-placeholder-index">{String(number).padStart(2, '0')}</span>
-      <span className="video-placeholder-mark" aria-hidden="true">▶</span>
+      <span className="video-placeholder-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 10 6-10 6V6Z" fill="currentColor" /></svg>
+      </span>
       <span className="video-placeholder-label">Vimeo video will go here</span>
     </article>
   ));
@@ -150,7 +179,7 @@ function PortfolioContent({ paper, onToggleTheme }) {
         <section className="highlight-section section-pad" id="highlight" aria-labelledby="highlight-title">
           <h2 id="highlight-title">My highlight reel</h2>
           <figure className="highlight-video">
-            <video controls playsInline preload="none" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s highlight reel">
+            <video autoPlay muted loop controls playsInline preload="auto" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s highlight reel">
               <source src="https://github.com/priyanshutiwary971/priyanshutiwary/releases/download/portfolio-media/hero-faststart.mp4" type="video/mp4" />
               Your browser does not support video playback.
             </video>
@@ -212,7 +241,11 @@ function PortfolioContent({ paper, onToggleTheme }) {
 }
 
 export default function App() {
-  const [paper, setPaper] = useState(false);
-  useEffect(() => { document.documentElement.dataset.theme = paper ? 'paper' : 'darkroom'; }, [paper]);
+  const [paper, setPaper] = useState(() => document.documentElement.dataset.theme === 'paper');
+  useEffect(() => {
+    const themeValue = paper ? 'paper' : 'darkroom';
+    document.documentElement.dataset.theme = themeValue;
+    try { window.localStorage.setItem('eminelleviz-theme', paper ? 'light' : 'dark'); } catch {}
+  }, [paper]);
   return <GrainGlow><PortfolioContent paper={paper} onToggleTheme={() => setPaper((current) => !current)} /></GrainGlow>;
 }

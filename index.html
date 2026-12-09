@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    try {
+      if (localStorage.getItem('eminelleviz-theme') === 'light') document.documentElement.dataset.theme = 'paper';
+      else document.documentElement.dataset.theme = 'darkroom';
+    } catch { document.documentElement.dataset.theme = 'darkroom'; }
+  </script>
     <meta name="theme-color" content="#1e1913" />
     <meta name="description" content="Priyanshu Tiwary is a New Delhi video editor and filmmaker. See music videos, rap lyric videos and digital content." />
     <meta property="og:title" content="Eminelleviz, by Priyanshu Tiwary" />

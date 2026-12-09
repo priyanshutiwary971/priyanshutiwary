@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: dark light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
@@ -12,9 +12,28 @@
   --color-paper: oklch(12.5% 0.008 55); --color-paper-2: oklch(16% 0.009 55); --color-paper-3: oklch(20.5% 0.01 55);
   --color-ink: oklch(92% 0.012 78); --color-ink-2: oklch(80% 0.012 75); --color-muted: oklch(64% 0.012 65);
   --color-rule: oklch(29% 0.01 55);
-  --color-accent: oklch(73% 0.15 58); --color-accent-deep: oklch(50% 0.11 52); --color-accent-ink: oklch(12.5% 0.008 55); --color-focus: oklch(73% 0.15 58);
+  --color-accent: oklch(73% 0.15 58); --color-accent-deep: oklch(50% 0.11 58); --color-accent-ink: oklch(12.5% 0.008 55); --color-focus: oklch(73% 0.15 58);
+  --color-hero-surface: oklch(11.5% 0.008 55); --color-hero-ink: oklch(95% 0.008 78);
+  --color-cta-action: oklch(96% 0.008 78); --color-cta-action-2: oklch(91% 0.012 78); --color-cta-action-ink: oklch(19% 0.008 55);
   --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif; --font-body: "Barlow", ui-sans-serif, sans-serif;
   --font-outlier: var(--font-body);
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --shadow-card: none;
+  --radius-card: 0; --radius-pill: 0; --radius-media: 16px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.005em; --display-weight: 200; --grain: 0.07;
 }
+
+:root[data-theme='paper'] {
+  color-scheme: light;
+  --color-paper: oklch(95% 0.01 80);
+  --color-paper-2: oklch(92% 0.01 80);
+  --color-paper-3: oklch(88% 0.014 70);
+  --color-ink: oklch(14% 0.006 40);
+  --color-ink-2: oklch(28% 0.01 45);
+  --color-muted: oklch(46% 0.01 50);
+  --color-rule: oklch(80% 0.014 70);
+  --color-accent: oklch(44% 0.14 58);
+  --color-accent-deep: oklch(38% 0.12 58);
+  --color-accent-ink: oklch(95% 0.01 80);
+  --color-focus: oklch(44% 0.14 58);
+}
+
+:root[data-theme='paper'] body { font-weight: 400; }
