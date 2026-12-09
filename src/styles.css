@@ -92,9 +92,10 @@ html { scroll-behavior: smooth; }
 .about-copy p { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.6; }
 .about-copy p + p { margin-block-start: var(--space-md); }
 
-.site-footer { min-height: 220px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto auto; align-items: end; gap: var(--gap-columns); padding-block: var(--space-2xl) var(--space-lg); border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
-.site-footer .wordmark { align-self: start; color: var(--color-ink); font-size: clamp(2rem, 4vw, 3.5rem); }
-.site-footer p { max-width: 32ch; }
+.site-footer { border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
+.site-footer-meta { min-height: 220px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto auto; align-items: end; gap: var(--gap-columns); padding-block: var(--space-2xl) var(--space-lg); }
+.site-footer-meta .wordmark { align-self: start; color: var(--color-ink); font-size: clamp(2rem, 4vw, 3.5rem); }
+.site-footer-meta p { max-width: 32ch; }
 .site-footer a:not(.wordmark) { color: var(--color-ink); }
 
 @media (hover: hover) {
@@ -113,7 +114,7 @@ html { scroll-behavior: smooth; }
   .menu-booking { justify-self: start; padding-block: var(--space-xs); }
   .fiverr-record, .services-section, .about-section { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .services-section h2, .about-section h2 { max-width: 18ch; }
-  .site-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
   .hero { min-height: max(100svh, 760px); }
@@ -127,5 +128,5 @@ html { scroll-behavior: smooth; }
   .fiverr-record { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   .figure { font-size: clamp(7rem, 32vw, 10rem); }
   .service-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
-  .site-footer { min-height: 240px; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-md); }
+  .site-footer-meta { min-height: 240px; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-md); }
 }

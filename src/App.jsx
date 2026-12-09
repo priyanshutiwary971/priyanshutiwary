@@ -189,7 +189,9 @@ function PortfolioContent({ paper, onToggleTheme }) {
         </section>
 
         <ReviewWall />
+      </main>
 
+      <footer className="site-footer" aria-label="Eminelleviz contact and site information">
         <CtaBanner
           title="Talk through your edit"
           text="Tell me what you’re making, and we can talk through the edit."
@@ -198,13 +200,12 @@ function PortfolioContent({ paper, onToggleTheme }) {
           otherHref="#work"
           notes={['5+ years in the business', '500+ Fiverr orders']}
         />
-      </main>
-
-      <footer className="site-footer">
-        <a className="wordmark" href="#top">Eminelleviz</a>
-        <p>Priyanshu Tiwary, video editor in New Delhi.</p>
-        <a href="#contact">Contact</a>
-        <span>© {new Date().getFullYear()} Eminelleviz</span>
+        <div className="site-footer-meta">
+          <a className="wordmark" href="#top">Eminelleviz</a>
+          <p>Priyanshu Tiwary, video editor in New Delhi.</p>
+          <a href="#contact">Contact</a>
+          <span>© {new Date().getFullYear()} Eminelleviz</span>
+        </div>
       </footer>
     </div>
     <CalEmbedSetup />
