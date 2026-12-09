@@ -150,7 +150,7 @@ function PortfolioContent({ paper, onToggleTheme }) {
         <section className="highlight-section section-pad" id="highlight" aria-labelledby="highlight-title">
           <h2 id="highlight-title">My highlight reel</h2>
           <figure className="highlight-video">
-          <video controls playsInline preload="none" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s highlight reel">
+            <video controls playsInline preload="none" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s highlight reel">
               <source src="/hero%20video.mp4" type="video/mp4" />
               Your browser does not support video playback.
             </video>

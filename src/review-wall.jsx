@@ -21,7 +21,7 @@ export function ReviewWall({ items = [] }) {
   return (
     <section className="dh-rwall section-pad" id="clients" aria-labelledby="clients-title">
       <div className="dh-rwall-head">
-          <h2 id="clients-title">Client feedback</h2>
+        <h2 id="clients-title">Client feedback</h2>
       </div>
       {items.length > 0 && (
         <ul className="dh-rwall-list">
