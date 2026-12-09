@@ -32,7 +32,7 @@ function SiteHeader({ paper, onToggle }) {
   return <header className="site-header" id="top">
     <a className="wordmark" href="#top" aria-label="Eminelleviz home">Eminelleviz</a>
     <nav className="desktop-nav" aria-label="Main navigation">
-      <a href="#work">Showreel</a>
+      <a href="#highlight">Highlight video</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#clients">Client notes</a>
@@ -44,7 +44,7 @@ function SiteHeader({ paper, onToggle }) {
     <details className="mobile-menu">
       <summary>Menu</summary>
       <nav aria-label="Main navigation">
-        <a href="#work">Showreel</a>
+        <a href="#highlight">Highlight video</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#clients">Client notes</a>
@@ -141,16 +141,16 @@ function PortfolioContent({ paper, onToggleTheme }) {
             <p className="hero-description">I edit music videos, rap lyric videos and digital content.</p>
             <div className="hero-actions">
               <BookingLink className="hero-booking">Book a project call</BookingLink>
-              <a className="hero-link" href="#work">Watch the reel</a>
+              <a className="hero-link" href="#highlight">Watch the highlight</a>
             </div>
           </div>
           <VideoBrowser />
         </section>
 
-        <section className="showreel-section section-pad" id="work" aria-labelledby="work-title">
-          <h2 id="work-title">Showreel</h2>
-          <figure className="showreel">
-            <video controls playsInline preload="none" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s editing showreel">
+        <section className="highlight-section section-pad" id="highlight" aria-labelledby="highlight-title">
+          <h2 id="highlight-title">Highlight video</h2>
+          <figure className="highlight-video">
+            <video controls playsInline preload="none" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s highlight video">
               <source src="/hero%20video.mp4" type="video/mp4" />
               Your browser does not support video playback.
             </video>
@@ -196,8 +196,8 @@ function PortfolioContent({ paper, onToggleTheme }) {
           title="Talk through your edit"
           text="Tell me what you’re making, and we can talk through the edit."
           action={<BookingLink className="dh-cta-main">Book a project call</BookingLink>}
-          other="Watch the showreel"
-          otherHref="#work"
+          other="Watch the highlight"
+          otherHref="#highlight"
           notes={['5+ years in the business', '500+ Fiverr orders']}
         />
         <div className="site-footer-meta">
