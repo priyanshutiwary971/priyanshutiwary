@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { getCalApi } from '@calcom/embed-react';
-import { siteMarkup } from './site-markup.js';
-import LiquidChrome from './LiquidChrome.jsx';
-import CardNav from './CardNav.jsx';
+import { RimButton } from './rim-button.jsx';
+import { ReviewWall } from './review-wall.jsx';
+import { CtaBanner } from './cta-banner.jsx';
+import { GrainGlow } from './grain-glow.jsx';
 
-const navItems = [
-  { label: 'Selected work', description: 'A selection of short-form, long-form and music video edits.', bgColor: '#27241f', textColor: '#f6f0e6', links: [{ label: 'Explore the portfolio', href: '#work' }] },
-  { label: 'Services', description: 'Editing shaped around the story, the platform and the beat.', bgColor: '#302920', textColor: '#f6f0e6', links: [{ label: 'View services', href: '#services' }] },
-  { label: 'About', description: 'Four years of thoughtful cuts and visual storytelling.', bgColor: '#24272b', textColor: '#f6f0e6', links: [{ label: 'Meet Priyanshu', href: '#about' }] },
-  { label: 'Contact', description: 'Have a project in mind? Let’s talk about it.', bgColor: '#292923', textColor: '#f6f0e6', links: [{ label: 'Get in touch', href: '#contact' }] }
-];
 const calLink = 'priyanshu-kumar-wgwdko/15min';
 const calConfig = JSON.stringify({ layout: 'month_view', useSlotsViewOnSmallScreen: 'true' });
 
@@ -26,146 +20,199 @@ function CalEmbedSetup() {
   return null;
 }
 
-function CardNavMount() {
-  const [mount, setMount] = useState(null);
-  const [theme, setTheme] = useState('dark');
+function BookingLink({ children, className = '', white = false }) {
+  return <RimButton as="a" white={white} className={className} href={`https://cal.com/${calLink}`} target="_blank" rel="noopener noreferrer" data-cal-namespace="15min" data-cal-link={calLink} data-cal-config={calConfig} withArrow>{children}</RimButton>;
+}
+
+function ThemeToggle({ paper, onToggle }) {
+  return <button className="theme-toggle" type="button" aria-label={paper ? 'Switch to Darkroom palette' : 'Switch to fibre paper palette'} aria-pressed={paper} onClick={onToggle}>{paper ? 'Darkroom' : 'Fibre paper'}</button>;
+}
+
+function SiteHeader({ paper, onToggle }) {
+  return <header className="site-header" id="top">
+    <a className="wordmark" href="#top" aria-label="Eminelleviz home">Eminelleviz</a>
+    <nav className="desktop-nav" aria-label="Main navigation">
+      <a href="#work">Showreel</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#clients">Client notes</a>
+    </nav>
+    <div className="header-actions">
+      <BookingLink className="header-booking">Book a project</BookingLink>
+      <ThemeToggle paper={paper} onToggle={onToggle} />
+    </div>
+    <details className="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main navigation">
+        <a href="#work">Showreel</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#clients">Client notes</a>
+        <a href="#contact">Contact</a>
+        <BookingLink className="menu-booking">Book a project</BookingLink>
+        <ThemeToggle paper={paper} onToggle={onToggle} />
+      </nav>
+    </details>
+  </header>;
+}
+
+const videoPlaceholders = Array.from({ length: 8 }, (_, index) => index + 1);
+
+function VideoBrowser() {
+  const rail = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
   useEffect(() => {
-    setMount(document.getElementById('card-nav-root'));
-    const syncTheme = () => setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-    document.addEventListener('themechange', syncTheme);
-    return () => document.removeEventListener('themechange', syncTheme);
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
   }, []);
-  if (!mount) return null;
-  return createPortal(<CardNav logo="PT — PRIYANSHU TIWARY" logoAlt="Priyanshu Tiwary home" logoHref="#top" items={navItems} cta={{ label: 'Book a Meeting', href: `https://cal.com/${calLink}`, target: '_blank', rel: 'noreferrer', calNamespace: '15min', calLink, calConfig }} theme={theme} surface="glass" openOn="click" cardEffect="rise" accentColor="#c59d6a" cardHeight={164} maxWidth={860} intro speed={1.1} ariaLabel="Main navigation" />, mount);
-}
 
-/** React Bits inspired soft aurora ambient layer tuned to the ivory/blue reference. */
-function AuroraBackground() {
-  return <div className="aurora-background" aria-hidden="true"><span /><span /><span /></div>;
-}
-
-/** React Bits style viewport reveal for content that should arrive quietly. */
-function FadeContent() {
   useEffect(() => {
-    const targets = document.querySelectorAll('.section-heading, .service-row, .about-copy, .contact-section > *');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14 });
-    targets.forEach((target) => {
-      target.classList.add('reveal-on-scroll');
-      observer.observe(target);
-    });
-    return () => observer.disconnect();
-  }, []);
-  return null;
-}
+    const element = rail.current;
+    if (!element || paused || hovered || reducedMotion) return undefined;
 
-/** React Bits style spotlight interaction for project cards and magnetic CTAs. */
-function PointerEffects() {
-  useEffect(() => {
-    const onPointerMove = (event) => {
-      const card = event.target.closest('.project-visual');
-      if (card) {
-        const bounds = card.getBoundingClientRect();
-        card.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
-        card.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+    let frame;
+    let previousTime;
+    const move = (time) => {
+      if (previousTime !== undefined) {
+        element.scrollLeft += Math.min(time - previousTime, 40) * 0.035;
+        const copy = element.querySelector('.video-browser-copy');
+        const loopPoint = copy ? copy.offsetLeft : 0;
+        if (loopPoint > 0 && element.scrollLeft >= loopPoint) element.scrollLeft -= loopPoint;
       }
-      const link = event.target.closest('.button-dark, .header-cta');
-      if (link && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const bounds = link.getBoundingClientRect();
-        link.style.setProperty('--magnet-x', `${(event.clientX - bounds.left - bounds.width / 2) * 0.08}px`);
-        link.style.setProperty('--magnet-y', `${(event.clientY - bounds.top - bounds.height / 2) * 0.12}px`);
-      }
+      previousTime = time;
+      frame = window.requestAnimationFrame(move);
     };
-    const resetMagnet = (event) => {
-      const link = event.target.closest('.button-dark, .header-cta');
-      if (link) { link.style.setProperty('--magnet-x', '0px'); link.style.setProperty('--magnet-y', '0px'); }
-    };
-    const onClick = (event) => {
-      const themeButton = event.target.closest('.theme-toggle');
-      if (themeButton) {
-        const light = document.documentElement.dataset.theme !== 'light';
-        document.documentElement.style.setProperty('--theme-x', `${event.clientX}px`);
-        document.documentElement.style.setProperty('--theme-y', `${event.clientY}px`);
-        const apply = () => {
-          document.documentElement.dataset.theme = light ? 'light' : 'dark';
-          document.dispatchEvent(new Event('themechange'));
-          themeButton.setAttribute('aria-pressed', String(light));
-          themeButton.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-          themeButton.querySelector('.theme-label').textContent = light ? 'Dark mode' : 'Light mode';
-        };
-        if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
-        else apply();
-        return;
-      }
-      return;
-    };
-    const onNavClick = (event) => {
-      if (!event.target.closest('.card-nav a')) return;
-    };
-    document.addEventListener('pointermove', onPointerMove);
-    document.addEventListener('pointerout', resetMagnet);
-    document.addEventListener('click', onClick);
-    document.addEventListener('click', onNavClick);
-    document.querySelectorAll('.project-visual').forEach((card) => card.classList.add('spotlight-card'));
-    const year = document.querySelector('#year');
-    if (year) year.textContent = new Date().getFullYear();
-    return () => {
-      document.removeEventListener('pointermove', onPointerMove);
-      document.removeEventListener('pointerout', resetMagnet);
-      document.removeEventListener('click', onClick);
-      document.removeEventListener('click', onNavClick);
-    };
-  }, []);
-  return null;
+    frame = window.requestAnimationFrame(move);
+    return () => window.cancelAnimationFrame(frame);
+  }, [paused, hovered, reducedMotion]);
+
+  const cards = (copy) => videoPlaceholders.map((number) => (
+    <article className="video-placeholder" key={`${copy}-${number}`}>
+      <span className="video-placeholder-index">{String(number).padStart(2, '0')}</span>
+      <span className="video-placeholder-mark" aria-hidden="true">▶</span>
+      <span className="video-placeholder-label">Vimeo link coming soon</span>
+    </article>
+  ));
+
+  return <div className="video-browser" role="region" aria-label="Vertical video previews">
+    <div className="video-browser-heading">
+      <p>Vertical edits</p>
+      <button type="button" className="video-motion-toggle" aria-pressed={paused || reducedMotion} onClick={() => setPaused((value) => !value)} disabled={reducedMotion}>
+        {reducedMotion ? 'Motion reduced' : paused ? 'Play motion' : 'Pause motion'}
+      </button>
+    </div>
+    <div
+      className="video-browser-rail"
+      ref={rail}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onPointerDown={() => setHovered(true)}
+      onPointerUp={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHovered(false); }}
+      tabIndex="0"
+      aria-label="Swipe or scroll to browse vertical video placeholders"
+    >
+      <div className="video-browser-track">
+        {cards('first')}
+        <div className="video-browser-copy" aria-hidden="true">{cards('second')}</div>
+      </div>
+    </div>
+  </div>;
 }
 
-function PortfolioContent() {
-  return <div className="portfolio-content" dangerouslySetInnerHTML={{ __html: siteMarkup }} />;
-}
+function PortfolioContent({ paper, onToggleTheme }) {
+  return <div className="portfolio-content">
+    <a className="skip-link" href="#main">Skip to content</a>
+    <div className="site-shell">
+      <main id="main">
+        <section className="hero" aria-labelledby="hero-title">
+          <img className="hero-portrait" src="/priyanshu-profile.jpg" width="640" height="640" alt="" fetchPriority="high" />
+          <SiteHeader paper={paper} onToggle={onToggleTheme} />
+          <p className="hero-caption">New Delhi, India</p>
+          <div className="hero-plate">
+            <h1 id="hero-title">Priyanshu Tiwary</h1>
+            <p className="hero-description">I edit music videos, rap lyric videos and digital content.</p>
+            <div className="hero-actions">
+              <BookingLink className="hero-booking">Book a project call</BookingLink>
+              <a className="hero-link" href="#work">Watch the reel</a>
+            </div>
+          </div>
+          <VideoBrowser />
+        </section>
 
-function IntroOverlay() {
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(false), 1050);
-    return () => window.clearTimeout(timer);
-  }, []);
-  return visible ? <div className="intro-overlay" aria-label="Priyanshu Tiwary"><div className="intro-overlay-inner"><img src="/priyanshu-profile.jpg" alt="" /><p>Priyanshu <em>Tiwary</em></p><span className="intro-rule" /></div></div> : null;
-}
+        <section className="showreel-section section-pad" id="work" aria-labelledby="work-title">
+          <h2 id="work-title">Showreel</h2>
+          <figure className="showreel">
+            <video controls playsInline preload="none" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s editing showreel">
+              <source src="/hero%20video.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+            <figcaption>Video editing by Priyanshu Tiwary</figcaption>
+          </figure>
+        </section>
 
-function MusicPlayer() {
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const audioRef = useRef(null);
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return undefined;
-    audio.volume = 0.24;
-    const markPlaying = () => setPlaying(true);
-    audio.addEventListener('play', markPlaying);
-    audio.play().catch(() => {
-      audio.muted = true;
-      setMuted(true);
-      audio.play().catch(() => setPlaying(false));
-    });
-    return () => { audio.removeEventListener('play', markPlaying); audio.pause(); };
-  }, []);
-  const toggleMute = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.muted = !audio.muted;
-    setMuted(audio.muted);
-  };
-  return <aside className="music-player" aria-label="Background music player"><audio ref={audioRef} src="/EUROS%26KECHBAS%20(Instrumental%20Version).mp3" loop preload="auto" /><button type="button" className="music-toggle" aria-label={muted ? 'Unmute background music' : 'Mute background music'} title={muted ? 'Unmute music' : 'Mute music'} onClick={toggleMute}><span aria-hidden="true">{muted ? '◖×' : '◖))'}</span></button><div className="music-info"><strong>EUROS &amp; KETCHUP</strong><span>Instrumental Version · {playing ? 'Looping' : 'Starting audio…'}</span></div><span className={`music-eq ${playing ? 'is-playing' : ''}`} aria-hidden="true"><i /><i /><i /><i /></span></aside>;
+        <section className="fiverr-record section-pad" id="fiverr" aria-labelledby="fiverr-title">
+          <div className="orders-figure">
+            <p className="figure">500+</p>
+            <h2 id="fiverr-title">Orders on Fiverr</h2>
+          </div>
+          <dl className="seller-details">
+            <div><dt>Average rating</dt><dd>5 stars</dd></div>
+            <div><dt>Seller status</dt><dd>Fiverr’s Choice seller</dd></div>
+          </dl>
+        </section>
+
+        <section className="services-section section-pad" id="services" aria-labelledby="services-title">
+          <h2 id="services-title">Picture, sound and story</h2>
+          <dl className="service-list">
+            <div className="service-row"><dt>Editing</dt><dd>Adobe Premiere Pro and After Effects</dd></div>
+            <div className="service-row"><dt>Sound</dt><dd>Sound design</dd></div>
+            <div className="service-row"><dt>Image</dt><dd>Visual filmmaking and color grading</dd></div>
+            <div className="service-row"><dt>Story</dt><dd>Storytelling</dd></div>
+            <div className="service-row"><dt>Formats</dt><dd>Short-form and long-form video</dd></div>
+            <div className="service-row"><dt>Specialty</dt><dd>Music videos and rap lyric videos</dd></div>
+          </dl>
+        </section>
+
+        <section className="about-section section-pad" id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About Priyanshu</h2>
+          <div className="about-copy">
+            <p>I’m a video editor and filmmaker. I’ve worked in the business for more than five years.</p>
+          </div>
+        </section>
+
+        <ReviewWall />
+
+        <CtaBanner
+          title="Talk through your edit"
+          text="Tell me what you’re making, and we can talk through the edit."
+          action={<BookingLink className="dh-cta-main">Book a project call</BookingLink>}
+          other="Watch the showreel"
+          otherHref="#work"
+          notes={['5+ years in the business', '500+ Fiverr orders']}
+        />
+      </main>
+
+      <footer className="site-footer">
+        <a className="wordmark" href="#top">Eminelleviz</a>
+        <p>Priyanshu Tiwary, video editor in New Delhi.</p>
+        <a href="#contact">Contact</a>
+        <span>© {new Date().getFullYear()} Eminelleviz</span>
+      </footer>
+    </div>
+    <CalEmbedSetup />
+  </div>;
 }
 
 export default function App() {
-  useEffect(() => { document.documentElement.dataset.theme = 'dark'; }, []);
-  return <><div className="liquid-background" aria-hidden="true"><LiquidChrome color="#003fa5" speed={0.2} amplitude={0.3} frequencyX={3} frequencyY={3} detail={4} thickness={1} depth={1} roughness={0.3} exposure={1} interactive rippleStrength={1} rippleSize={1} tilt={1} intro lightMode={false} maxDevicePixelRatio={1.5} /></div><FadeContent /><PointerEffects /><PortfolioContent /><CardNavMount /><CalEmbedSetup /><IntroOverlay /><MusicPlayer /></>;
+  const [paper, setPaper] = useState(false);
+  useEffect(() => { document.documentElement.dataset.theme = paper ? 'paper' : 'darkroom'; }, [paper]);
+  return <GrainGlow><PortfolioContent paper={paper} onToggleTheme={() => setPaper((current) => !current)} /></GrainGlow>;
 }

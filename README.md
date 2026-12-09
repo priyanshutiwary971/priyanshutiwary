@@ -1,6 +1,6 @@
-# Priyanshu Tiwari — Video Editor
+# Eminelleviz
 
-A responsive portfolio built with React and Vite, with an editorial aesthetic inspired by the supplied reference. Its first pass uses CSS-based film-frame artwork instead of an unapproved portrait or client project.
+Personal website and video portfolio for Priyanshu Tiwary, a New Delhi video editor and filmmaker.
 
 ## Run locally
 
@@ -11,13 +11,12 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Use `npm run build` to create a production build and `npm run preview` to inspect it locally.
+Use `npm run build` to create a production build and `npm run preview` to inspect it locally.
 
 ## Updating the portfolio
 
-- Edit content in `src/site-markup.js`.
-- Edit React composition and interactions in `src/App.jsx`.
-- Edit styles in `src/styles.css`.
-- Replace clearly marked work placeholders with approved project descriptions and cleared images or video posters.
-
-The ambient aurora, viewport reveals, spotlight cards, and magnetic links adapt interaction patterns from [React Bits](https://reactbits.dev/). React Bits publishes components as source to copy into a project, rather than as a normal runtime dependency; these effects are lightweight local implementations tuned to this design. Google Fonts load when available, with Georgia and Arial as fallbacks. Contact links are placeholders until approved public contact details are added.
+- Edit page content and interactions in `src/App.jsx`.
+- Edit the Darkroom theme in `src/styles.css` and `src/tokens.css`.
+- Replace `public/hero video.mp4` with an updated showreel.
+- Replace `public/priyanshu-profile.jpg` with an updated portrait.
+- Update the Fiverr profile and Cal.com URLs in `src/App.jsx` when needed.

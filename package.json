@@ -1,10 +1,10 @@
 {
-  "name": "priyanshu-tiwary-portfolio",
+  "name": "eminelleviz-portfolio",
   "version": "1.0.0",
   "private": true,
   "engines": { "node": ">=18" },
   "type": "module",
-  "description": "Portfolio site for Priyanshu Tiwary and Rhymeforge Studios",
+  "description": "Personal portfolio for Eminelleviz and video editor Priyanshu Tiwary",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
