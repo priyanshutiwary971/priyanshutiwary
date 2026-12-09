@@ -10,7 +10,7 @@ function ReviewCard({ review }) {
           <strong>{review.name}</strong>
           {review.handle && <small>{review.handle.startsWith('@') ? review.handle : `@${review.handle}`}</small>}
         </span>
-        {review.href && <span className="dh-rwall-source" aria-label="Opens the original testimonial">↗</span>}
+        {review.href && <span className="dh-rwall-source" aria-label="Open the original testimonial">↗</span>}
       </span>
       <span className="dh-rwall-text">{review.text}</span>
     </Tag>
@@ -21,7 +21,7 @@ export function ReviewWall({ items = [] }) {
   return (
     <section className="dh-rwall section-pad" id="clients" aria-labelledby="clients-title">
       <div className="dh-rwall-head">
-        <h2 id="clients-title">Client testimonials</h2>
+          <h2 id="clients-title">Client feedback</h2>
       </div>
       {items.length > 0 && (
         <ul className="dh-rwall-list">

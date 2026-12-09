@@ -32,24 +32,24 @@ function SiteHeader({ paper, onToggle }) {
   return <header className="site-header" id="top">
     <a className="wordmark" href="#top" aria-label="Eminelleviz home">Eminelleviz</a>
     <nav className="desktop-nav" aria-label="Main navigation">
-      <a href="#highlight">Highlight video</a>
+      <a href="#highlight">Highlight reel</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
-      <a href="#clients">Client notes</a>
+      <a href="#clients">Client feedback</a>
     </nav>
     <div className="header-actions">
-      <BookingLink className="header-booking">Book a project</BookingLink>
+      <BookingLink className="header-booking">Book a 15-minute call</BookingLink>
       <ThemeToggle paper={paper} onToggle={onToggle} />
     </div>
     <details className="mobile-menu">
       <summary>Menu</summary>
       <nav aria-label="Main navigation">
-        <a href="#highlight">Highlight video</a>
+        <a href="#highlight">Highlight reel</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
-        <a href="#clients">Client notes</a>
+        <a href="#clients">Client feedback</a>
         <a href="#contact">Contact</a>
-        <BookingLink className="menu-booking">Book a project</BookingLink>
+        <BookingLink className="menu-booking">Book a 15-minute call</BookingLink>
         <ThemeToggle paper={paper} onToggle={onToggle} />
       </nav>
     </details>
@@ -96,15 +96,15 @@ function VideoBrowser() {
     <article className="video-placeholder" key={`${copy}-${number}`}>
       <span className="video-placeholder-index">{String(number).padStart(2, '0')}</span>
       <span className="video-placeholder-mark" aria-hidden="true">▶</span>
-      <span className="video-placeholder-label">Vimeo link coming soon</span>
+      <span className="video-placeholder-label">Vimeo video will go here</span>
     </article>
   ));
 
   return <div className="video-browser" role="region" aria-label="Vertical video previews">
     <div className="video-browser-heading">
-      <p>Vertical edits</p>
+      <p>Vertical video</p>
       <button type="button" className="video-motion-toggle" aria-pressed={paused || reducedMotion} onClick={() => setPaused((value) => !value)} disabled={reducedMotion}>
-        {reducedMotion ? 'Motion reduced' : paused ? 'Play motion' : 'Pause motion'}
+        {reducedMotion ? 'Reduced motion' : paused ? 'Play motion' : 'Pause motion'}
       </button>
     </div>
     <div
@@ -117,7 +117,7 @@ function VideoBrowser() {
       onFocus={() => setHovered(true)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHovered(false); }}
       tabIndex="0"
-      aria-label="Swipe or scroll to browse vertical video placeholders"
+      aria-label="Swipe or scroll through placeholders for vertical videos"
     >
       <div className="video-browser-track">
         {cards('first')}
@@ -140,21 +140,20 @@ function PortfolioContent({ paper, onToggleTheme }) {
             <h1 id="hero-title">Priyanshu Tiwary</h1>
             <p className="hero-description">I edit music videos, rap lyric videos and digital content.</p>
             <div className="hero-actions">
-              <BookingLink className="hero-booking">Book a project call</BookingLink>
-              <a className="hero-link" href="#highlight">Watch the highlight</a>
+              <BookingLink className="hero-booking">Book a 15-minute call</BookingLink>
+              <a className="hero-link" href="#highlight">Watch the reel</a>
             </div>
           </div>
           <VideoBrowser />
         </section>
 
         <section className="highlight-section section-pad" id="highlight" aria-labelledby="highlight-title">
-          <h2 id="highlight-title">Highlight video</h2>
+          <h2 id="highlight-title">My highlight reel</h2>
           <figure className="highlight-video">
-            <video controls playsInline preload="none" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s highlight video">
+          <video controls playsInline preload="none" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s highlight reel">
               <source src="/hero%20video.mp4" type="video/mp4" />
               Your browser does not support video playback.
             </video>
-            <figcaption>Video editing by Priyanshu Tiwary</figcaption>
           </figure>
         </section>
 
@@ -170,21 +169,21 @@ function PortfolioContent({ paper, onToggleTheme }) {
         </section>
 
         <section className="services-section section-pad" id="services" aria-labelledby="services-title">
-          <h2 id="services-title">Picture, sound and story</h2>
+          <h2 id="services-title">Editing and filmmaking</h2>
           <dl className="service-list">
-            <div className="service-row"><dt>Editing</dt><dd>Adobe Premiere Pro and After Effects</dd></div>
-            <div className="service-row"><dt>Sound</dt><dd>Sound design</dd></div>
-            <div className="service-row"><dt>Image</dt><dd>Visual filmmaking and color grading</dd></div>
+            <div className="service-row"><dt>Software</dt><dd>Premiere Pro and After Effects</dd></div>
+            <div className="service-row"><dt>Audio</dt><dd>Sound design</dd></div>
+            <div className="service-row"><dt>Visuals</dt><dd>Filmmaking and color grading</dd></div>
             <div className="service-row"><dt>Story</dt><dd>Storytelling</dd></div>
             <div className="service-row"><dt>Formats</dt><dd>Short-form and long-form video</dd></div>
-            <div className="service-row"><dt>Specialty</dt><dd>Music videos and rap lyric videos</dd></div>
+            <div className="service-row"><dt>Focus</dt><dd>Music videos and rap lyric videos</dd></div>
           </dl>
         </section>
 
         <section className="about-section section-pad" id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About Priyanshu</h2>
+          <h2 id="about-title">About me</h2>
           <div className="about-copy">
-            <p>I’m a video editor and filmmaker. I’ve worked in the business for more than five years.</p>
+            <p>I’m a video editor and filmmaker based in New Delhi. I’ve been editing for more than five years.</p>
           </div>
         </section>
 
@@ -193,12 +192,12 @@ function PortfolioContent({ paper, onToggleTheme }) {
 
       <footer className="site-footer" aria-label="Eminelleviz contact and site information">
         <CtaBanner
-          title="Talk through your edit"
-          text="Tell me what you’re making, and we can talk through the edit."
-          action={<BookingLink className="dh-cta-main">Book a project call</BookingLink>}
-          other="Watch the highlight"
+          title="Have a video to edit?"
+          text="Tell me about the project. We can go over the edit on a 15-minute call."
+          action={<BookingLink className="dh-cta-main">Book a 15-minute call</BookingLink>}
+          other="Watch the reel"
           otherHref="#highlight"
-          notes={['5+ years in the business', '500+ Fiverr orders']}
+          notes={['5+ years editing', '500+ Fiverr orders']}
         />
         <div className="site-footer-meta">
           <a className="wordmark" href="#top">Eminelleviz</a>

@@ -1,6 +1,6 @@
 import './cta-banner.css';
 
-export function CtaBanner({ title, text, action, other, otherHref = '#work', notes = [], id = 'contact' }) {
+export function CtaBanner({ title, text, action, other, otherHref = '#highlight', notes = [], id = 'contact' }) {
   return (
     <section className="dh-cta" id={id} aria-labelledby={`${id}-title`}>
       <div className="dh-cta-panel">
