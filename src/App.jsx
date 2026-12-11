@@ -106,7 +106,7 @@ function PortfolioContent({ light, onToggleTheme }) {
             <div className="hero-proof"><span>5+ years editing</span><i/><span>500+ Fiverr orders</span><i/><span>5-star average</span></div>
           </div>
           <figure className="hero-reel" id="showreel">
-            <video autoPlay muted loop playsInline controls preload="auto" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s landscape highlight reel">
+            <video autoPlay muted loop playsInline controls preload="auto" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s landscape highlight reel" onCanPlay={event => { if (event.currentTarget.paused) event.currentTarget.play().catch(() => {}); }}>
               <source src="/hero%20video.mp4" type="video/mp4" /><source src={showreel} type="video/mp4" />Your browser does not support video playback.
             </video>
             <figcaption><span>Showreel</span><span>Editing, sound and color</span><span>16:9</span></figcaption>
