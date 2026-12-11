@@ -1,7 +1,11 @@
+/* Hallmark · redesign · signature: ShinyText sweep on Priyanshu Tiwary · v2.1.0 */
+/* Hallmark · critique: keep the looping highlight confined to one name heading */
+/* Hallmark · waive 2b · single-hue ramp from two tokens · the hero name highlight is a requested portfolio detail */
 .shiny-text {
   position: relative;
   display: inline-block;
   background-repeat: no-repeat;
+  background-image: linear-gradient(var(--color-ink), var(--color-metal-pale));
   background-size: 100% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -20,8 +24,3 @@
   user-select: none;
 }
 
-/* Hallmark waiver: user requested React Bits ShinyText for the hero name; its text gradient is the component's core effect. */
-.hero h1{font-family:'Geist',var(--font-body),sans-serif;font-size:clamp(3.5rem,6vw,6rem);font-weight:700;line-height:.94;letter-spacing:-.065em}
-.hero h1 .shiny-text{font:inherit}
-@media(max-width:960px){.hero h1{font-size:clamp(3.25rem,6vw,5rem)}}
-@media(max-width:600px){.hero h1{font-size:clamp(3.4rem,13vw,5.1rem)}}

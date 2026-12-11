@@ -22,7 +22,14 @@ const parseColor = value => {
   if (!paint) return null;
   paint.fillStyle = '#000000';
   paint.fillStyle = value;
-  const resolved = String(paint.fillStyle);
+  let resolved = String(paint.fillStyle);
+  if (resolved === '#000000' && String(value).startsWith('var(')) {
+    const probe = document.createElement('span');
+    probe.style.color = value;
+    document.body.appendChild(probe);
+    resolved = getComputedStyle(probe).color;
+    probe.remove();
+  }
   if (resolved.startsWith('#')) {
     return [1, 3, 5].map(i => parseInt(resolved.slice(i, i + 2), 16)).concat(1);
   }

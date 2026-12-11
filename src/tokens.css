@@ -1,4 +1,7 @@
 :root {
+  --color-black: #10100f;
+  --color-foil-cream: #fff0ca; --color-foil-gold: #edb16c; --color-foil-copper: #d87842; --color-foil-rust: #a95531;
+  --font-hero: "Geist", var(--font-body), sans-serif;
   color-scheme: dark;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: .78rem; --text-sm: .9rem; --text-md: 1rem; --text-lead: clamp(1.15rem, 1.8vw, 1.5rem); --text-title: clamp(1.25rem, 2vw, 1.8rem); --text-section: clamp(2.6rem, 6vw, 5.8rem);
