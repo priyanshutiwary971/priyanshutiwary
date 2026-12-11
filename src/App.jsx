@@ -154,5 +154,5 @@ export default function App() {
     document.documentElement.dataset.theme = light ? 'light' : 'dark';
     try { localStorage.setItem('eminelleviz-theme', light ? 'light' : 'dark'); } catch {}
   }, [light]);
-  return <><div className="heatwave-backdrop" aria-hidden="true"><Heatwave colors={light ? ['#34251d','#845239','#ce7e48','#f0b879','#fff0ca'] : ['#261a18','#70402f','#ba6037','#e9954d','#f4c17d']} source="bottom" spacing={1.15} spread={1.4} stretch={1.15} sharpness={1.15} heat={0.88} fill={0.16} haze={0.18} shimmer={0.08} speed={0.32} grain={0.16} fade={0.28} opacity={light ? 0.26 : 0.3} mouseInteraction={false} clickWave={false}/></div><PortfolioContent light={light} onToggleTheme={() => setLight(v => !v)}/></>;
+  return <><div className="heatwave-backdrop" aria-hidden="true"><Heatwave colors={light ? ['#34251d','#845239','#ce7e48','#f0b879','#fff0ca'] : ['#261a18','#70402f','#ba6037','#e9954d','#f4c17d']} source="bottom" spacing={1.15} spread={1.4} stretch={1.15} sharpness={1.15} heat={0.88} fill={0.16} haze={0.18} shimmer={0.08} speed={0.32} grain={0.16} fade={0} opacity={light ? 0.62 : 0.7} mouseInteraction={false} clickWave={false}/></div><PortfolioContent light={light} onToggleTheme={() => setLight(v => !v)}/></>;
 }
