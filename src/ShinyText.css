@@ -1,0 +1,27 @@
+.shiny-text {
+  position: relative;
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shiny-text__glow {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(0.14em);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hallmark waiver: user requested React Bits ShinyText for the hero name; its text gradient is the component's core effect. */
+.hero h1{font-family:'Geist',var(--font-body),sans-serif;font-size:clamp(3.5rem,6vw,6rem);font-weight:700;line-height:.94;letter-spacing:-.065em}
+.hero h1 .shiny-text{font:inherit}
+@media(max-width:960px){.hero h1{font-size:clamp(3.25rem,6vw,5rem)}}
+@media(max-width:600px){.hero h1{font-size:clamp(3.4rem,13vw,5.1rem)}}

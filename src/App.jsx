@@ -4,6 +4,7 @@ import { RimButton } from './rim-button.jsx';
 import { ReviewWall } from './review-wall.jsx';
 import { CtaBanner } from './cta-banner.jsx';
 import Heatwave from './Heatwave.jsx';
+import ShinyText from './ShinyText.jsx';
 
 const calLink = 'priyanshu-kumar-wgwdko/15min';
 const calConfig = JSON.stringify({ layout: 'month_view', useSlotsViewOnSmallScreen: 'true' });
@@ -100,7 +101,7 @@ function PortfolioContent({ light, onToggleTheme }) {
           <SiteHeader light={light} onToggle={onToggleTheme}/>
           <div className="hero-copy">
             <p className="hero-context">Independent video editor and filmmaker <span className="hero-location">New Delhi, India</span></p>
-            <h1 id="hero-title">Priyanshu<br/><span>Tiwary</span></h1>
+            <h1 id="hero-title"><ShinyText text="Priyanshu" color={light ? '#211b17' : '#f3eee7'} shineColor={light ? '#9b4f2e' : '#ffffff'} speed={3.4} delay={0.8} shineWidth={24} softness={0.82} glow={0.16} trigger="loop"/><br/><span><ShinyText text="Tiwary" color={light ? '#211b17' : '#f3eee7'} shineColor={light ? '#9b4f2e' : '#ffffff'} speed={3.4} delay={0.8} shineWidth={24} softness={0.82} glow={0.16} trigger="loop"/></span></h1>
             <p className="hero-description">I edit music videos and digital films with rhythm, sound and color.</p>
             <div className="hero-actions"><BookingLink className="hero-booking">Book a project call</BookingLink><a className="text-link" href="#showreel">Watch the showreel <span aria-hidden="true">↓</span></a></div>
             <div className="hero-proof"><span>5+ years editing</span><i/><span>500+ Fiverr orders</span><i/><span>5-star average</span></div>
