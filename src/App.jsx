@@ -7,7 +7,7 @@ import Heatwave from './Heatwave.jsx';
 
 const calLink = 'priyanshu-kumar-wgwdko/15min';
 const calConfig = JSON.stringify({ layout: 'month_view', useSlotsViewOnSmallScreen: 'true' });
-const showreel = '/hero%20video.mp4';
+const showreel = 'https://github.com/priyanshutiwary971/priyanshutiwary/releases/download/portfolio-media/hero-faststart.mp4';
 
 function CalEmbedSetup() {
   useEffect(() => {
