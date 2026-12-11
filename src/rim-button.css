@@ -1,50 +1,36 @@
 .dh-rim-button {
-  --dh-rim-button-colour: var(--color-accent, #a34b2a);
+  --dh-rim-button-colour: var(--color-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55em;
+  gap: .55em;
   min-height: 2.9em;
-  padding: 0 1.15em;
+  padding-inline: 1.15em;
   border: 1.5px solid transparent;
-  border-radius: 0.45em;
+  border-radius: .45em;
   background:
-    linear-gradient(in oklab, color-mix(in oklab, var(--dh-rim-button-colour), #fff 12%), color-mix(in oklab, var(--dh-rim-button-colour), #000 18%)) padding-box,
-    linear-gradient(in oklab 160deg, #f4e6d0 0%, #bba98d 27%, #fff4df 50%, #a58e70 73%, #e6d7c0 100%) border-box;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    inset 0 -1px 0 rgb(0 0 0 / 0.18),
-    0 1px 2px rgb(0 0 0 / 0.12),
-    0 0.65em 1.4em -0.7em color-mix(in srgb, var(--dh-rim-button-colour) 70%, #000);
-  color: var(--color-accent-ink, #fff8ed);
+    linear-gradient(in oklab, color-mix(in oklab, var(--dh-rim-button-colour), var(--color-ink) 12%), color-mix(in oklab, var(--dh-rim-button-colour), var(--color-paper) 18%)) padding-box,
+    linear-gradient(160deg, var(--color-metal-light), var(--color-metal-mid), var(--color-metal-pale), var(--color-metal-deep), var(--color-metal-soft)) border-box;
+  box-shadow: inset 0 1px 0 var(--color-white-wash), inset 0 -1px 0 var(--color-black-wash), 0 1px 2px var(--color-black-soft), 0 .65em 1.4em -.7em color-mix(in srgb, var(--dh-rim-button-colour) 70%, var(--color-paper));
+  color: var(--color-accent-ink);
   font-family: inherit;
-  font-size: 0.875em;
+  font-size: .875em;
   font-weight: 550;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -.01em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), filter 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 150ms cubic-bezier(.23,1,.32,1), filter 150ms cubic-bezier(.23,1,.32,1);
 }
-
-.dh-rim-button svg { width: 1em; height: 1em; flex: none; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.dh-rim-button svg { width: 1em; height: 1em; flex: none; transition: transform 200ms cubic-bezier(.23,1,.32,1); }
 .dh-rim-button--white {
-  background:
-    linear-gradient(var(--color-paper, #f4f0e8), var(--color-paper-2, #e9e2d5)) padding-box,
-    linear-gradient(in oklab 160deg, #f4e6d0 0%, #bba98d 27%, #fff4df 50%, #a58e70 73%, #e6d7c0 100%) border-box;
-  box-shadow: inset 0 1px 0 #fff9ef, inset 0 -1px 0 rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.12), 0 0.65em 1.4em -0.7em rgb(4 12 48 / 0.35);
-  color: var(--color-ink, #151515);
+  background: linear-gradient(var(--color-paper), var(--color-paper-2)) padding-box, linear-gradient(160deg, var(--color-metal-light), var(--color-metal-mid), var(--color-metal-pale), var(--color-metal-deep), var(--color-metal-soft)) border-box;
+  box-shadow: inset 0 1px 0 var(--color-white-wash), inset 0 -1px 0 var(--color-black-faint), 0 1px 2px var(--color-black-soft), 0 .65em 1.4em -.7em var(--color-shadow-media);
+  color: var(--color-ink);
   font-weight: 500;
 }
-.dh-rim-button:active { transform: scale(0.97); }
-.dh-rim-button:focus-visible { outline: 2px solid var(--color-focus, #8a8a8a); outline-offset: 3px; }
-
-@media (hover: hover) {
-  .dh-rim-button:hover { filter: brightness(1.07); }
-  .dh-rim-button--white:hover { filter: brightness(0.98); }
-  .dh-rim-button:hover svg { transform: translateX(2px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dh-rim-button, .dh-rim-button svg { transition: none; }
-}
+.dh-rim-button:active { transform: scale(.97); }
+.dh-rim-button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (hover:hover) { .dh-rim-button:hover { filter: brightness(1.07); } .dh-rim-button--white:hover { filter: brightness(.98); } .dh-rim-button:hover svg { transform: translateX(2px); } }
+@media (prefers-reduced-motion:reduce) { .dh-rim-button,.dh-rim-button svg { transition: none; } }

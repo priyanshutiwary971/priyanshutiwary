@@ -3,10 +3,11 @@ import { getCalApi } from '@calcom/embed-react';
 import { RimButton } from './rim-button.jsx';
 import { ReviewWall } from './review-wall.jsx';
 import { CtaBanner } from './cta-banner.jsx';
-import { GrainGlow } from './grain-glow.jsx';
+import Heatwave from './Heatwave.jsx';
 
 const calLink = 'priyanshu-kumar-wgwdko/15min';
 const calConfig = JSON.stringify({ layout: 'month_view', useSlotsViewOnSmallScreen: 'true' });
+const showreel = '/hero%20video.mp4';
 
 function CalEmbedSetup() {
   useEffect(() => {
@@ -20,232 +21,138 @@ function CalEmbedSetup() {
   return null;
 }
 
-function BookingLink({ children, className = '', white = false }) {
-  return <RimButton as="a" white={white} className={className} href={`https://cal.com/${calLink}`} target="_blank" rel="noopener noreferrer" data-cal-namespace="15min" data-cal-link={calLink} data-cal-config={calConfig} withArrow>{children}</RimButton>;
+function BookingLink({ children, className = '' }) {
+  return <RimButton as="a" className={className} href={`https://cal.com/${calLink}`} target="_blank" rel="noopener noreferrer" data-cal-namespace="15min" data-cal-link={calLink} data-cal-config={calConfig} withArrow>{children}</RimButton>;
 }
 
-function ThemeToggle({ paper, onToggle }) {
-  const isLight = paper;
-  return <button
-    className="theme-toggle"
-    type="button"
-    aria-label={`Switch to ${isLight ? 'dark' : 'light'} theme`}
-    aria-pressed={isLight}
-    title={`Switch to ${isLight ? 'dark' : 'light'} theme`}
-    onClick={onToggle}
-  >
-    {isLight ? (
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-        <path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14.1Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ) : (
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7" />
-        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      </svg>
-    )}
-  </button>;
+function Icon({ name }) {
+  if (name === 'sun') return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>;
+  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14.1Z"/></svg>;
 }
 
-function SiteHeader({ paper, onToggle }) {
+function ThemeToggle({ light, onToggle }) {
+  return <button className="theme-toggle" type="button" aria-label={`Switch to ${light ? 'dark' : 'light'} theme`} title={`Switch to ${light ? 'dark' : 'light'} theme`} onClick={onToggle}><Icon name={light ? 'moon' : 'sun'} /></button>;
+}
+
+function SiteHeader({ light, onToggle }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = (event) => { event.currentTarget.closest('details')?.removeAttribute('open'); setMenuOpen(false); };
+  const links = <>
+    <a href="#work" onClick={closeMenu}>Selected work</a>
+    <a href="#services" onClick={closeMenu}>What I do</a>
+    <a href="#about" onClick={closeMenu}>About</a>
+    <a href="#clients" onClick={closeMenu}>Kind words</a>
+  </>;
   return <header className="site-header" id="top">
-    <a className="wordmark" href="#top" aria-label="Eminelleviz home">Eminelleviz</a>
-    <nav className="desktop-nav" aria-label="Main navigation">
-      <a href="#highlight">Highlight reel</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#clients">Client feedback</a>
-    </nav>
-    <div className="header-actions">
-      <BookingLink className="header-booking">Book a 15-minute call</BookingLink>
-      <ThemeToggle paper={paper} onToggle={onToggle} />
-    </div>
-    <details className="mobile-menu" onToggle={(event) => setMenuOpen(event.currentTarget.open)}>
-      <summary className="mobile-menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-        <span className="visually-hidden">{menuOpen ? 'Close menu' : 'Open menu'}</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-          <path d="M4 6.5h16" />
-          <path d="M4 12h16" />
-          <path d="M4 17.5h16" />
-        </svg>
-      </summary>
-      <nav aria-label="Main navigation">
-        <a href="#highlight">Highlight reel</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#clients">Client feedback</a>
-        <a href="#contact">Contact</a>
-        <BookingLink className="menu-booking">Book a 15-minute call</BookingLink>
-        <ThemeToggle paper={paper} onToggle={onToggle} />
-      </nav>
+    <a className="wordmark" href="#top" aria-label="Eminelleviz home">Eminelleviz<span className="wordmark-dot">.</span></a>
+    <nav className="desktop-nav" aria-label="Main navigation">{links}</nav>
+    <div className="header-actions"><BookingLink className="header-booking">Let’s talk</BookingLink><ThemeToggle light={light} onToggle={onToggle}/></div>
+    <details className="mobile-menu" onToggle={e => setMenuOpen(e.currentTarget.open)}>
+      <summary className="mobile-menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'}><span className="visually-hidden">{menuOpen ? 'Close menu' : 'Open menu'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
+      <nav aria-label="Mobile navigation">{links}<BookingLink className="menu-booking">Let’s talk</BookingLink><ThemeToggle light={light} onToggle={onToggle}/></nav>
     </details>
   </header>;
 }
 
-const videoPlaceholders = Array.from({ length: 8 }, (_, index) => index + 1);
-
-function VideoBrowser() {
+const verticalClips = Array.from({ length: 8 }, (_, i) => i + 1);
+function VerticalPortfolio() {
   const rail = useRef(null);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setReducedMotion(preference.matches);
-    update();
-    preference.addEventListener('change', update);
+    update(); preference.addEventListener('change', update);
     return () => preference.removeEventListener('change', update);
   }, []);
-
   useEffect(() => {
     const element = rail.current;
     if (!element || paused || hovered || reducedMotion) return undefined;
-
-    let frame;
-    let previousTime;
-    const move = (time) => {
-      if (previousTime !== undefined) {
-        element.scrollLeft += Math.min(time - previousTime, 40) * 0.035;
-        const copy = element.querySelector('.video-browser-copy');
-        const loopPoint = copy ? copy.offsetLeft : 0;
-        if (loopPoint > 0 && element.scrollLeft >= loopPoint) element.scrollLeft -= loopPoint;
+    let frame; let previous;
+    const move = time => {
+      if (previous !== undefined) {
+        element.scrollLeft += Math.min(time - previous, 40) * 0.035;
+        const clone = element.querySelector('.clip-track-copy');
+        if (clone?.offsetLeft && element.scrollLeft >= clone.offsetLeft) element.scrollLeft -= clone.offsetLeft;
       }
-      previousTime = time;
-      frame = window.requestAnimationFrame(move);
+      previous = time; frame = requestAnimationFrame(move);
     };
-    frame = window.requestAnimationFrame(move);
-    return () => window.cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(move);
+    return () => cancelAnimationFrame(frame);
   }, [paused, hovered, reducedMotion]);
-
-  const cards = (copy) => videoPlaceholders.map((number) => (
-    <article className="video-placeholder" key={`${copy}-${number}`}>
-      <span className="video-placeholder-index">{String(number).padStart(2, '0')}</span>
-      <span className="video-placeholder-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 10 6-10 6V6Z" fill="currentColor" /></svg>
-      </span>
-      <span className="video-placeholder-label">Vimeo video will go here</span>
-    </article>
-  ));
-
-  return <div className="video-browser" role="region" aria-label="Vertical video previews">
-    <div className="video-browser-heading">
-      <p>Vertical video</p>
-      <button type="button" className="video-motion-toggle" aria-pressed={paused || reducedMotion} onClick={() => setPaused((value) => !value)} disabled={reducedMotion}>
-        {reducedMotion ? 'Reduced motion' : paused ? 'Play motion' : 'Pause motion'}
-      </button>
+  const cards = key => verticalClips.map((n) => <article className="clip-placeholder" key={`${key}-${n}`} aria-label={`Vertical video ${String(n).padStart(2,'0')}, video link to be added`}><span className="clip-number">{String(n).padStart(2,'0')}</span><span className="clip-play" aria-hidden="true">↗</span><span className="clip-note">9:16 film<br/>link coming soon</span></article>);
+  return <section className="work-section" id="work" aria-labelledby="work-title">
+    <div className="section-heading"><div><h2 id="work-title">Short-form work</h2></div><button className="motion-toggle" type="button" aria-pressed={paused || reducedMotion} disabled={reducedMotion} onClick={() => setPaused(v => !v)}>{reducedMotion ? 'Motion reduced' : paused ? 'Play rail' : 'Pause rail'}</button></div>
+    <p className="section-intro">Vertical edits and campaign cuts. More films will appear here as I add their Vimeo links.</p>
+    <div className="clip-rail" ref={rail} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false); }} tabIndex="0" aria-label="Swipe or scroll through portrait video placeholders">
+      <div className="clip-track">{cards('main')}<div className="clip-track-copy" aria-hidden="true">{cards('copy')}</div></div>
     </div>
-    <div
-      className="video-browser-rail"
-      ref={rail}
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onPointerDown={() => setHovered(true)}
-      onPointerUp={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
-      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHovered(false); }}
-      tabIndex="0"
-      aria-label="Swipe or scroll through placeholders for vertical videos"
-    >
-      <div className="video-browser-track">
-        {cards('first')}
-        <div className="video-browser-copy" aria-hidden="true">{cards('second')}</div>
-      </div>
-    </div>
-  </div>;
+  </section>;
 }
 
-function PortfolioContent({ paper, onToggleTheme }) {
+function PortfolioContent({ light, onToggleTheme }) {
   return <div className="portfolio-content">
     <a className="skip-link" href="#main">Skip to content</a>
     <div className="site-shell">
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
-          <img className="hero-portrait" src="/priyanshu-profile.jpg" width="640" height="640" alt="" fetchPriority="high" />
-          <SiteHeader paper={paper} onToggle={onToggleTheme} />
-          <p className="hero-caption">New Delhi, India</p>
-          <div className="hero-plate">
-            <h1 id="hero-title">Priyanshu Tiwary</h1>
-            <p className="hero-description">I edit music videos, rap lyric videos and digital content.</p>
-            <div className="hero-actions">
-              <BookingLink className="hero-booking">Book a 15-minute call</BookingLink>
-              <a className="hero-link" href="#highlight">Watch the reel</a>
-            </div>
+          <SiteHeader light={light} onToggle={onToggleTheme}/>
+          <div className="hero-copy">
+            <p className="hero-context">Independent video editor and filmmaker <span className="hero-location">New Delhi, India</span></p>
+            <h1 id="hero-title">Priyanshu<br/><span>Tiwary</span></h1>
+            <p className="hero-description">I edit music videos and digital films with rhythm, sound and color.</p>
+            <div className="hero-actions"><BookingLink className="hero-booking">Book a project call</BookingLink><a className="text-link" href="#showreel">Watch the showreel <span aria-hidden="true">↓</span></a></div>
+            <div className="hero-proof"><span>5+ years editing</span><i/><span>500+ Fiverr orders</span><i/><span>5-star average</span></div>
           </div>
-          <VideoBrowser />
-        </section>
-
-        <section className="highlight-section section-pad" id="highlight" aria-labelledby="highlight-title">
-          <h2 id="highlight-title">My highlight reel</h2>
-          <figure className="highlight-video">
-            <video autoPlay muted loop controls playsInline preload="auto" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s highlight reel">
-              <source src="https://github.com/priyanshutiwary971/priyanshutiwary/releases/download/portfolio-media/hero-faststart.mp4" type="video/mp4" />
-              Your browser does not support video playback.
+          <figure className="hero-reel" id="showreel">
+            <video autoPlay muted loop playsInline controls preload="auto" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s landscape highlight reel">
+              <source src="/hero%20video.mp4" type="video/mp4" /><source src={showreel} type="video/mp4" />Your browser does not support video playback.
             </video>
+            <figcaption><span>Showreel</span><span>Editing, sound and color</span><span>16:9</span></figcaption>
           </figure>
         </section>
 
-        <section className="fiverr-record section-pad" id="fiverr" aria-labelledby="fiverr-title">
-          <div className="orders-figure">
-            <p className="figure">500+</p>
-            <h2 id="fiverr-title">Orders on Fiverr</h2>
-          </div>
-          <dl className="seller-details">
-            <div><dt>Average rating</dt><dd>5 stars</dd></div>
-            <div><dt>Seller status</dt><dd>Fiverr’s Choice seller</dd></div>
-          </dl>
+        <VerticalPortfolio/>
+
+        <section className="proof-section" aria-label="Experience and client record">
+          <div className="proof-lead"><p>Five years in the edit suite, with every frame shaped around the story it needs to tell.</p></div>
+          <div className="proof-stat"><strong>500<span>+</span></strong><span>Fiverr orders</span></div>
+          <div className="proof-stat"><strong>5.0<span>/5</span></strong><span>Average rating</span></div>
+          <div className="proof-stat"><strong>Choice</strong><span>Fiverr’s Choice seller</span></div>
         </section>
 
-        <section className="services-section section-pad" id="services" aria-labelledby="services-title">
-          <h2 id="services-title">Editing and filmmaking</h2>
-          <dl className="service-list">
-            <div className="service-row"><dt>Software</dt><dd>Premiere Pro and After Effects</dd></div>
-            <div className="service-row"><dt>Audio</dt><dd>Sound design</dd></div>
-            <div className="service-row"><dt>Visuals</dt><dd>Filmmaking and color grading</dd></div>
-            <div className="service-row"><dt>Story</dt><dd>Storytelling</dd></div>
-            <div className="service-row"><dt>Formats</dt><dd>Short-form and long-form video</dd></div>
-            <div className="service-row"><dt>Focus</dt><dd>Music videos and rap lyric videos</dd></div>
-          </dl>
-        </section>
-
-        <section className="about-section section-pad" id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About me</h2>
-          <div className="about-copy">
-            <p>I’m a video editor and filmmaker based in New Delhi. I’ve been editing for more than five years.</p>
+        <section className="services-section" id="services" aria-labelledby="services-title">
+          <div className="section-heading service-heading"><div><h2 id="services-title">What I bring<br/>to the timeline.</h2></div><p className="section-intro">A considered edit, clear sound and a finish that feels right for the story.</p></div>
+          <div className="service-grid">
+            <article><span>01</span><h3>Editing</h3><p>Premiere Pro, pacing and structure</p></article>
+            <article><span>02</span><h3>Motion & titles</h3><p>After Effects and lyric visuals</p></article>
+            <article><span>03</span><h3>Sound design</h3><p>Texture, transitions and mix</p></article>
+            <article><span>04</span><h3>Picture finish</h3><p>Color grading and visual direction</p></article>
           </div>
         </section>
 
-        <ReviewWall />
+        <section className="about-section" id="about" aria-labelledby="about-title">
+          <div><h2 id="about-title">Good editing starts with listening.</h2><p>I’m Priyanshu, a video editor and filmmaker based in New Delhi. For more than five years, I’ve helped artists and teams turn raw footage into work with rhythm, atmosphere and a clear point of view.</p><p>My work moves between music videos, rap lyric films and digital content. I care about the small decisions: where a cut lands, how a sound carries into the next shot, and what a grade does to the feeling of a scene.</p></div>
+        </section>
+
+        <ReviewWall/>
       </main>
 
       <footer className="site-footer" aria-label="Eminelleviz contact and site information">
-        <CtaBanner
-          title="Have a video to edit?"
-          text="Tell me about the project. We can go over the edit on a 15-minute call."
-          action={<BookingLink className="dh-cta-main">Book a 15-minute call</BookingLink>}
-          other="Watch the reel"
-          otherHref="#highlight"
-          notes={['5+ years editing', '500+ Fiverr orders']}
-        />
-        <div className="site-footer-meta">
-          <a className="wordmark" href="#top">Eminelleviz</a>
-          <p>Priyanshu Tiwary, video editor in New Delhi.</p>
-          <a href="#contact">Contact</a>
-          <span>© {new Date().getFullYear()} Eminelleviz</span>
-        </div>
+        <CtaBanner title="Have a film in mind?" text="Tell me what you’re making. We can talk through the edit on a 15-minute call." action={<BookingLink className="dh-cta-main">Book a project call</BookingLink>} other="Watch the showreel" otherHref="#showreel" notes={['5+ years editing', '500+ Fiverr orders', 'New Delhi, India']}/>
+        <div className="site-footer-meta"><a className="wordmark" href="#top">Eminelleviz<span className="wordmark-dot">.</span></a><p>Priyanshu Tiwary<br/>Video editor and filmmaker in New Delhi</p><a href="#contact">Start a project <span aria-hidden="true">↗</span></a><span>© {new Date().getFullYear()} Eminelleviz</span></div>
       </footer>
     </div>
-    <CalEmbedSetup />
+    <CalEmbedSetup/>
   </div>;
 }
 
 export default function App() {
-  const [paper, setPaper] = useState(() => document.documentElement.dataset.theme === 'paper');
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
   useEffect(() => {
-    const themeValue = paper ? 'paper' : 'darkroom';
-    document.documentElement.dataset.theme = themeValue;
-    try { window.localStorage.setItem('eminelleviz-theme', paper ? 'light' : 'dark'); } catch {}
-  }, [paper]);
-  return <GrainGlow><PortfolioContent paper={paper} onToggleTheme={() => setPaper((current) => !current)} /></GrainGlow>;
+    document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    try { localStorage.setItem('eminelleviz-theme', light ? 'light' : 'dark'); } catch {}
+  }, [light]);
+  return <><div className="heatwave-backdrop" aria-hidden="true"><Heatwave colors={light ? ['#34251d','#845239','#ce7e48','#f0b879','#fff0ca'] : ['#261a18','#70402f','#ba6037','#e9954d','#f4c17d']} source="bottom" spacing={1.15} spread={1.4} stretch={1.15} sharpness={1.15} heat={0.88} fill={0.16} haze={0.18} shimmer={0.08} speed={0.32} grain={0.16} fade={0.28} opacity={light ? 0.26 : 0.3} mouseInteraction={false} clickWave={false}/></div><PortfolioContent light={light} onToggleTheme={() => setLight(v => !v)}/></>;
 }
