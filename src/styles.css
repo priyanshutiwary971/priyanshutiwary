@@ -144,3 +144,6 @@
 .about-lanyard{width:100%;height:100%}
 @media(max-width:960px){.about-lanyard-wrap{width:min(100%,420px);height:500px;justify-self:center}}
 @media(max-width:600px){.about-lanyard-wrap{width:min(100%,400px);height:440px}}
+
+/* Inter Bold typography for every portfolio heading. */
+.site-shell :is(h1,h2,h3){font-family:var(--font-heading)!important;font-weight:700!important;letter-spacing:-1px!important}

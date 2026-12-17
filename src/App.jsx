@@ -6,7 +6,7 @@ import { FooterGlow } from './footer-glow.jsx';
 import Silk from './Silk.jsx';
 import ShinyText from './ShinyText.jsx';
 import Lanyard from './Lanyard.jsx';
-import { ServiceIcon } from './service-icons.jsx';
+import { BentoGrid } from './bento-grid.jsx';
 import StaggeredMenu from './StaggeredMenu.jsx';
 
 const calLink = 'priyanshu-kumar-wgwdko/15min';
@@ -136,12 +136,7 @@ function PortfolioContent() {
 
         <section className="services-section" id="services" aria-labelledby="services-title">
           <div className="section-heading service-heading"><div><h2 id="services-title">What I bring to the timeline.</h2></div></div>
-          <div className="service-grid">
-            <article><div className="service-card-mark"><span>01</span><ServiceIcon name="edit"/></div><h3>Editing</h3><p>Premiere Pro, pacing and structure</p></article>
-            <article><div className="service-card-mark"><span>02</span><ServiceIcon name="motion"/></div><h3>Motion & titles</h3><p>After Effects and lyric visuals</p></article>
-            <article><div className="service-card-mark"><span>03</span><ServiceIcon name="sound"/></div><h3>Sound design</h3><p>Texture, transitions and mix</p></article>
-            <article><div className="service-card-mark"><span>04</span><ServiceIcon name="color"/></div><h3>Picture finish</h3><p>Color grading and visual direction</p></article>
-          </div>
+          <BentoGrid/>
         </section>
 
         <section className="about-section" id="about" aria-labelledby="about-title">
