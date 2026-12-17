@@ -3,7 +3,7 @@ import { getCalApi } from '@calcom/embed-react';
 import { RimButton } from './rim-button.jsx';
 import { ReviewWall } from './review-wall.jsx';
 import { FooterGlow } from './footer-glow.jsx';
-import Heatwave from './Heatwave.jsx';
+import Silk from './Silk.jsx';
 import ShinyText from './ShinyText.jsx';
 import ProfileCard from './ProfileCard.jsx';
 import { ServiceIcon } from './service-icons.jsx';
@@ -162,5 +162,5 @@ export default function App() {
     document.documentElement.dataset.theme = 'dark';
     document.documentElement.style.colorScheme = 'dark';
   }, []);
-  return <><div className="heatwave-backdrop" aria-hidden="true"><Heatwave colors={['#261a18','#70402f','#ba6037','#e9954d','#f4c17d']} source="bottom" spacing={1.15} spread={1.4} stretch={1.15} sharpness={1.15} heat={0.88} fill={0.16} haze={0.18} shimmer={0.08} speed={0.32} grain={0.16} fade={0} opacity={0.7} mouseInteraction={false} clickWave={false}/></div><PortfolioContent/></>;
+  return <><div className="silk-backdrop" aria-hidden="true"><Silk color="#2791ff" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro dpr={1.5}/></div><PortfolioContent/></>;
 }
