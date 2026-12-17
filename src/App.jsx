@@ -112,14 +112,14 @@ function VerticalPortfolio() {
     frame = requestAnimationFrame(move);
     return () => cancelAnimationFrame(frame);
   }, [paused, hovered, reducedMotion]);
-  const cards = key => verticalClips.map(clip => (
-    <article className="clip-placeholder clip-placeholder--vimeo" key={`${key}-${clip.id}`} aria-label={clip.title}>
-      <div className="clip-player"><iframe src={`https://player.vimeo.com/video/${clip.vimeoId}?autopause=0&player_id=0&app_id=58479`} title={clip.title} allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" allowFullScreen /></div>
-    </article>
-  ));
+  const cards = key => verticalClips.map(clip => {
+    return <article className="clip-placeholder clip-placeholder--vimeo" key={`${key}-${clip.id}`} aria-label={clip.title}>
+      <div className="clip-player"><iframe src={`https://player.vimeo.com/video/${clip.vimeoId}?background=1&autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479`} title={clip.title} allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" allowFullScreen /></div>
+    </article>;
+  });
   return <section className="work-section" id="work" aria-label="Selected work">
     <div className="clip-rail" ref={rail} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false); }} tabIndex="0" aria-label="Swipe or scroll through portrait showreels">
-      <div className="clip-track">{cards('main')}<div className="clip-track-copy" aria-hidden="true">{cards('copy', true)}</div></div>
+      <div className="clip-track">{cards('main')}<div className="clip-track-copy" aria-hidden="true">{cards('copy')}</div></div>
     </div>
   </section>;
 }
@@ -138,7 +138,7 @@ function PortfolioContent() {
             <div className="hero-proof"><span>5+ years editing</span><i/><span>500+ Fiverr orders</span><i/><span>5-star average</span></div>
           </div>
           <figure className="hero-reel" id="showreel">
-            <video autoPlay muted loop playsInline controls preload="auto" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s landscape highlight reel" onCanPlay={event => { if (event.currentTarget.paused) event.currentTarget.play().catch(() => {}); }}>
+            <video autoPlay muted loop playsInline preload="auto" poster="/priyanshu-profile.jpg" aria-label="Priyanshu Tiwary’s landscape highlight reel" onCanPlay={event => { if (event.currentTarget.paused) event.currentTarget.play().catch(() => {}); }}>
               <source src="/hero%20video.mp4" type="video/mp4" /><source src={showreel} type="video/mp4" />Your browser does not support video playback.
             </video>
             <figcaption><span>Showreel</span><span>Editing, sound and color</span><span>16:9</span></figcaption>
@@ -155,14 +155,16 @@ function PortfolioContent() {
           <article className="proof-stat proof-bento"><strong className="proof-choice"><span aria-hidden="true">✦</span> Fiverr’s Choice</strong><span>Seller recognition</span></article>
         </section>
 
+        <section className="about-section" id="about" aria-labelledby="about-title">
+          <div className="about-copy"><h2 id="about-title">About me</h2><p>I’m a freelance creative professional and social media growth strategist who helps individuals, artists and brands build a strong digital presence. Working across niches like fitness, music, lifestyle and vlogging, I focus on creative storytelling, content strategy and audience engagement, and have helped my clients generate 10M+ views.</p><p>Whether you’re an upcoming artist shaping your identity, a fitness creator growing your community, or someone establishing a personal brand, I help turn your vision into a recognisable digital presence. My goal is simple: to help people build their brand, tell their story and grow with purpose.</p></div>
+          <div className="about-lanyard-wrap" aria-label="Interactive hanging profile card"><Lanyard className="about-lanyard" frontImage="/priyanshu-profile.jpg" backImage="/lanyard-card-back.svg" imageFit="cover" orientation="portrait" finish="holographic" cornerRadius={0.22} size={0.68} anchor="center" strapLength={0.42} strapColor="#15263a" metal="silver" gravity={0.82} damping={0.62} elasticity={0.5} breeze={0.08} interactive intro/></div>
+        </section>
+
+        <ClienteleSection/>
+
         <section className="services-section" id="services" aria-labelledby="services-title">
           <div className="section-heading service-heading"><div><h2 id="services-title">What I bring to the timeline.</h2></div></div>
           <BentoGrid/>
-        </section>
-
-        <section className="about-section" id="about" aria-labelledby="about-title">
-          <div className="about-copy"><h2 id="about-title">About me</h2><p>I’m a video editor and filmmaker based in New Delhi. For more than five years, I’ve helped artists and teams turn raw footage into work with rhythm, atmosphere and a clear point of view.</p><p>My work moves between music videos, rap lyric films and digital content. I care about the small decisions: where a cut lands, how a sound carries into the next shot, and what a grade does to the feeling of a scene.</p></div>
-          <div className="about-lanyard-wrap" aria-label="Interactive hanging profile card"><Lanyard className="about-lanyard" frontImage="/priyanshu-profile.jpg" backImage="/lanyard-card-back.svg" imageFit="cover" orientation="portrait" finish="holographic" cornerRadius={0.22} size={0.68} anchor="center" strapLength={0.42} strapColor="#15263a" metal="silver" gravity={0.82} damping={0.62} elasticity={0.5} breeze={0.08} interactive intro/></div>
         </section>
 
         <ReviewWall/>
@@ -172,6 +174,25 @@ function PortfolioContent() {
     </div>
     <CalEmbedSetup/>
   </div>;
+}
+
+const clientele = [
+  { name: 'Ben Böhmer', image: 'https://i1.sndcdn.com/avatars-vogmhsPAqPC3j2Ki-KitNpw-t1080x1080.jpg', alt: 'Ben Böhmer profile photo', meta: 'Artist · Music storytelling', note: 'Music campaign edits shaped around atmosphere, performance and a distinct visual identity.' },
+  { name: 'Adriana Dea Zubi', image: '/adriana-dea-zubi.jpg', alt: 'Adriana Dea Zubi at the Beauty Coaching Academy', meta: 'Creator · Beauty and lifestyle', note: '“I’ve been working with Priyanshu for over a year now, and it’s been a great experience. He’s very reliable, responsive, and easy to communicate with. He understands tasks quickly, pays attention to detail, and consistently delivers high-quality, professional content. I really enjoy working with him and appreciate his dedication and professionalism. I highly recommend him to anyone looking for someone trustworthy, talented, and efficient. Looking forward to continuing our collaboration!”' },
+  { name: 'BeastLife', image: 'https://cdn.brandfetch.io/idpm0yWMm5/w/612/h/612/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1765443979707', alt: 'BeastLife logo', meta: 'Brand · Fitness', note: 'Social-first fitness storytelling built for product launches, training culture and community.' },
+  { name: 'Aanchal Trivedi', initials: 'AT', meta: 'Creator · Lifestyle', note: 'Creator-led stories with a focus on personality, pacing and audience connection.' },
+  { name: 'Bryson Grey', image: 'https://i1.sndcdn.com/avatars-H7nKhcCE4DqDwLKA-Vt1lWA-t1080x1080.jpg', alt: 'Bryson Grey profile photo', meta: 'Artist · Music', note: 'Artist content shaped around strong visual hooks, performance and release storytelling.' },
+];
+
+function ClienteleSection() {
+  return <section className="clientele-section" aria-labelledby="clientele-title">
+    <div className="clientele-heading"><span>Selected partnerships</span><h2 id="clientele-title">My Clientele</h2><p>People and brands I’ve had the pleasure of creating with.</p></div>
+    <div className="clientele-grid">{clientele.map(person => <article className={`clientele-card${person.name === 'Adriana Dea Zubi' ? ' clientele-card--feature' : ''}`} key={person.name}>
+      <div className="clientele-card__top">{person.image ? <img src={person.image} alt={person.alt} loading="lazy" referrerPolicy="no-referrer"/> : <span className="clientele-avatar-fallback" aria-hidden="true">{person.initials}</span>}<div><h3>{person.name}</h3><span>{person.meta}</span></div></div>
+      <p>{person.note}</p>
+      {person.name === 'Adriana Dea Zubi' && <span className="clientele-quote-mark" aria-hidden="true">“</span>}
+    </article>)}</div>
+  </section>;
 }
 
 function waitForHeroMedia() {
@@ -235,6 +256,7 @@ function IntroLoader({ leaving }) {
 export default function App() {
   const [introVisible, setIntroVisible] = useState(true);
   const [introLeaving, setIntroLeaving] = useState(false);
+  const [contentReady, setContentReady] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = 'dark';
     document.documentElement.style.colorScheme = 'dark';
@@ -257,7 +279,10 @@ export default function App() {
       readyTimer = window.setTimeout(() => {
         if (!active) return;
         setIntroLeaving(true);
-        exitTimer = window.setTimeout(() => setIntroVisible(false), reducedMotion ? 0 : 380);
+        exitTimer = window.setTimeout(() => {
+          setIntroVisible(false);
+          setContentReady(true);
+        }, reducedMotion ? 0 : 380);
       }, Math.max(0, minimumDuration - (performance.now() - started)));
     };
     const onLoad = () => { void loadIntro(); };
@@ -272,7 +297,7 @@ export default function App() {
   }, []);
   return <>
     <div className="silk-backdrop" aria-hidden="true"><Silk color="#2791ff" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro dpr={1.5}/></div>
-    <div inert={introVisible} aria-hidden={introVisible || undefined}><PortfolioContent/></div>
+    <div inert={introVisible} aria-hidden={introVisible || undefined} className={contentReady ? 'is-ready' : ''}><PortfolioContent/></div>
     {introVisible && <IntroLoader leaving={introLeaving}/>}
   </>;
 }
