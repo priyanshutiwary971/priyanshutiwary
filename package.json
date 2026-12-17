@@ -2,7 +2,9 @@
   "name": "eminelleviz-portfolio",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "type": "module",
   "description": "Personal portfolio for Eminelleviz and video editor Priyanshu Tiwary",
   "scripts": {
@@ -13,7 +15,8 @@
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.6.0",

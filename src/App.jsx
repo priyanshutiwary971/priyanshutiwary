@@ -5,7 +5,7 @@ import { ReviewWall } from './review-wall.jsx';
 import { FooterGlow } from './footer-glow.jsx';
 import Silk from './Silk.jsx';
 import ShinyText from './ShinyText.jsx';
-import ProfileCard from './ProfileCard.jsx';
+import Lanyard from './Lanyard.jsx';
 import { ServiceIcon } from './service-icons.jsx';
 import StaggeredMenu from './StaggeredMenu.jsx';
 
@@ -146,7 +146,7 @@ function PortfolioContent() {
 
         <section className="about-section" id="about" aria-labelledby="about-title">
           <div className="about-copy"><h2 id="about-title">About me</h2><p>I’m a video editor and filmmaker based in New Delhi. For more than five years, I’ve helped artists and teams turn raw footage into work with rhythm, atmosphere and a clear point of view.</p><p>My work moves between music videos, rap lyric films and digital content. I care about the small decisions: where a cut lands, how a sound carries into the next shot, and what a grade does to the feeling of a scene.</p></div>
-          <ProfileCard className="about-profile-card" name="Priyanshu Tiwary" title="Video editor & filmmaker" handle="eminelleviz" status="Fiverr’s Choice seller" statusColor="var(--color-accent)" contactText="Let’s talk" avatarUrl="/priyanshu-profile.jpg" theme="dark" backdropColor="var(--color-paper-3)" radius={14} holo={0.58} glare={0.5} tiltStrength={7} parallax={5} onContactClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}/>
+          <div className="about-lanyard-wrap" aria-label="Interactive hanging profile card"><Lanyard className="about-lanyard" frontImage="/priyanshu-profile.jpg" backImage="/lanyard-card-back.svg" imageFit="cover" orientation="portrait" finish="holographic" cornerRadius={0.22} size={0.68} anchor="center" strapLength={0.42} strapColor="#15263a" metal="silver" gravity={0.82} damping={0.62} elasticity={0.5} breeze={0.08} interactive intro/></div>
         </section>
 
         <ReviewWall/>

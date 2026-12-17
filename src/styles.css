@@ -138,3 +138,9 @@
 .proof-bento .proof-choice span{color:#fff;font-size:1.1em}
 @media(max-width:960px){.proof-section{grid-template-columns:repeat(2,minmax(0,1fr))}.proof-heading{grid-column:1/-1}}
 @media(max-width:600px){.hero-proof{gap:6px;margin-top:20px}.hero-proof span{padding:4px 6px;font-size:.65rem}.proof-section{gap:8px;padding-block:20px}.proof-heading{display:grid;gap:6px}.proof-heading p{font-size:.8rem}.proof-bento{min-height:100px;padding:12px!important}.proof-bento strong{font-size:1.4rem}.proof-bento .proof-choice{font-size:.85rem!important;padding:8px}}
+
+/* Interactive Lanyard profile card in the About section. */
+.about-lanyard-wrap{position:relative;width:min(100%,420px);height:clamp(410px,43vw,540px);justify-self:end;overflow:hidden;border:1px solid rgb(255 255 255 / .12);border-radius:16px;background:radial-gradient(ellipse at 50% 52%,rgb(39 145 255 / .12),transparent 68%)}
+.about-lanyard{width:100%;height:100%}
+@media(max-width:960px){.about-lanyard-wrap{width:min(100%,420px);height:500px;justify-self:center}}
+@media(max-width:600px){.about-lanyard-wrap{width:min(100%,400px);height:440px}}
