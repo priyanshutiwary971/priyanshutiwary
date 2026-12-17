@@ -116,7 +116,7 @@
 @media(max-width:760px){.dh-footer-panel{border-radius:0;padding-inline:var(--gutter)}}
 
 /* Blue action buttons tie the calls to action to the Silk backdrop. */
-.hero-booking,.dh-footer .dh-footer-booking{--dh-rim-button-colour:var(--color-action-blue)}
+.dh-rim-button.hero-booking,.dh-rim-button.dh-footer-booking{--dh-rim-button-colour:var(--color-action-blue);background:linear-gradient(in oklab,color-mix(in oklab,var(--color-action-blue),var(--color-ink) 12%),color-mix(in oklab,var(--color-action-blue),var(--color-paper) 18%)) padding-box,linear-gradient(160deg,#eaf7ff 0%,#8dccff 26%,#f6fbff 48%,#4b93d1 72%,#c8e8ff 100%) border-box;box-shadow:inset 0 1px 0 rgb(255 255 255 / .5),inset 0 -1px 0 rgb(0 0 0 / .18),0 1px 2px rgb(0 0 0 / .12),0 .65em 1.4em -.7em color-mix(in srgb,var(--color-action-blue) 70%,var(--color-paper))}
 .dh-footer-secondary{border-color:color-mix(in srgb,var(--color-action-blue) 36%,rgb(255 255 255 / .16));background:color-mix(in srgb,var(--color-action-blue) 10%,rgb(255 255 255 / .07))}
 .dh-footer-secondary span{color:#74baff}
 .sm-panel-item-wrap--cta .sm-panel-item{color:var(--color-action-blue)}
