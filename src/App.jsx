@@ -68,7 +68,11 @@ function SiteHeader() {
   </header>;
 }
 
-const verticalClips = Array.from({ length: 6 }, (_, i) => i + 1);
+const verticalClips = [
+  { id: 'short-form-01', title: 'Short form video 1', vimeoId: '1255807657' },
+  { id: 'short-form-02', title: 'Short form video 2', vimeoId: '1255810488' },
+  ...Array.from({ length: 4 }, (_, i) => ({ id: `clip-${i + 3}`, title: `Vertical video ${String(i + 3).padStart(2, '0')}` })),
+];
 function VerticalPortfolio() {
   const rail = useRef(null);
   const [paused, setPaused] = useState(false);
@@ -95,10 +99,18 @@ function VerticalPortfolio() {
     frame = requestAnimationFrame(move);
     return () => cancelAnimationFrame(frame);
   }, [paused, hovered, reducedMotion]);
-  const cards = key => verticalClips.map((n) => <article className="clip-placeholder" key={`${key}-${n}`} aria-label={`Vertical video ${String(n).padStart(2,'0')}, video link to be added`}><span className="clip-number">{String(n).padStart(2,'0')}</span><span className="clip-play" aria-hidden="true">↗</span><span className="clip-note">9:16 film<br/>link coming soon</span></article>);
+  const cards = (key, isCopy = false) => verticalClips.map((clip, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    const hasPlayer = Boolean(clip.vimeoId && !isCopy);
+    return <article className={`clip-placeholder${clip.vimeoId ? ' clip-placeholder--vimeo' : ''}${clip.vimeoId && isCopy ? ' clip-placeholder--vimeo-copy' : ''}`} key={`${key}-${clip.id}`} aria-label={clip.vimeoId ? clip.title : `${clip.title}, video link to be added`}>
+      {hasPlayer && <div className="clip-player"><iframe src={`https://player.vimeo.com/video/${clip.vimeoId}?autopause=0&player_id=0&app_id=58479`} title={clip.title} allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" allowFullScreen /></div>}
+      <span className="clip-number">{number}</span>
+      {clip.vimeoId ? <span className="clip-note">{hasPlayer ? 'Short-form video' : 'Short-form reel'}</span> : <><span className="clip-play" aria-hidden="true">↗</span><span className="clip-note">9:16 film<br/>link coming soon</span></>}
+    </article>;
+  });
   return <section className="work-section" id="work" aria-label="Selected work">
     <div className="clip-rail" ref={rail} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false); }} tabIndex="0" aria-label="Swipe or scroll through portrait video placeholders">
-      <div className="clip-track">{cards('main')}<div className="clip-track-copy" aria-hidden="true">{cards('copy')}</div></div>
+      <div className="clip-track">{cards('main')}<div className="clip-track-copy" aria-hidden="true">{cards('copy', true)}</div></div>
     </div>
   </section>;
 }
