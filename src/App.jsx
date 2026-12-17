@@ -71,9 +71,20 @@ function SiteHeader() {
 }
 
 const verticalClips = [
-  { id: 'short-form-01', title: 'Short form video 1', vimeoId: '1255807657' },
-  { id: 'short-form-02', title: 'Short form video 2', vimeoId: '1255810488' },
-  ...Array.from({ length: 4 }, (_, i) => ({ id: `clip-${i + 3}`, title: `Vertical video ${String(i + 3).padStart(2, '0')}` })),
+  { id: 'short-form-01', title: 'PORTFOLIO VIDEO SHORT FORM VIDEO', vimeoId: '1255807657' },
+  { id: 'short-form-02', title: 'SHORT FORM VIDEO 2', vimeoId: '1255810488' },
+  { id: 'showreel-03', title: '3rd showreel', vimeoId: '1255810039' },
+  { id: 'showreel-04', title: '4th showreel | GYM', vimeoId: '1255808385' },
+  { id: 'showreel-05', title: '5th Showreel | JAIRIC', vimeoId: '1255807656' },
+  { id: 'showreel-06', title: '6th SHOWREEL | TRADERMAN', vimeoId: '1255807660' },
+  { id: 'showreel-07', title: '7th showreel | KNOWLEDGE', vimeoId: '1255808032' },
+  { id: 'showreel-08', title: '8th SHOWREEL | MUSIC LYRIC STUFF', vimeoId: '1255808603' },
+  { id: 'reel-09', title: '11th reel', vimeoId: '1255809458' },
+  { id: 'reel-10', title: '12th reel', vimeoId: '1255809508' },
+  { id: 'reel-11', title: '13th reel', vimeoId: '1255809002' },
+  { id: 'reel-12', title: '14th reel', vimeoId: '1255808858' },
+  { id: 'reel-13', title: '15th reel', vimeoId: '1255808235' },
+  { id: 'reel-14', title: '16th reel', vimeoId: '1255807658' },
 ];
 function VerticalPortfolio() {
   const rail = useRef(null);
@@ -101,17 +112,13 @@ function VerticalPortfolio() {
     frame = requestAnimationFrame(move);
     return () => cancelAnimationFrame(frame);
   }, [paused, hovered, reducedMotion]);
-  const cards = (key, isCopy = false) => verticalClips.map((clip, index) => {
-    const number = String(index + 1).padStart(2, '0');
-    const hasPlayer = Boolean(clip.vimeoId && !isCopy);
-    return <article className={`clip-placeholder${clip.vimeoId ? ' clip-placeholder--vimeo' : ''}${clip.vimeoId && isCopy ? ' clip-placeholder--vimeo-copy' : ''}`} key={`${key}-${clip.id}`} aria-label={clip.vimeoId ? clip.title : `${clip.title}, video link to be added`}>
-      {hasPlayer && <div className="clip-player"><iframe src={`https://player.vimeo.com/video/${clip.vimeoId}?autopause=0&player_id=0&app_id=58479`} title={clip.title} allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" allowFullScreen /></div>}
-      <span className="clip-number">{number}</span>
-      {clip.vimeoId ? <span className="clip-note">{hasPlayer ? 'Short-form video' : 'Short-form reel'}</span> : <><span className="clip-play" aria-hidden="true">↗</span><span className="clip-note">9:16 film<br/>link coming soon</span></>}
-    </article>;
-  });
+  const cards = key => verticalClips.map(clip => (
+    <article className="clip-placeholder clip-placeholder--vimeo" key={`${key}-${clip.id}`} aria-label={clip.title}>
+      <div className="clip-player"><iframe src={`https://player.vimeo.com/video/${clip.vimeoId}?autopause=0&player_id=0&app_id=58479`} title={clip.title} allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" allowFullScreen /></div>
+    </article>
+  ));
   return <section className="work-section" id="work" aria-label="Selected work">
-    <div className="clip-rail" ref={rail} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false); }} tabIndex="0" aria-label="Swipe or scroll through portrait video placeholders">
+    <div className="clip-rail" ref={rail} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false); }} tabIndex="0" aria-label="Swipe or scroll through portrait showreels">
       <div className="clip-track">{cards('main')}<div className="clip-track-copy" aria-hidden="true">{cards('copy', true)}</div></div>
     </div>
   </section>;
