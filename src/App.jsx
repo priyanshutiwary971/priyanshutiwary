@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { getCalApi } from '@calcom/embed-react';
 import { RimButton } from './rim-button.jsx';
 import { ReviewWall } from './review-wall.jsx';
@@ -8,6 +8,8 @@ import ShinyText from './ShinyText.jsx';
 import Lanyard from './Lanyard.jsx';
 import { BentoGrid } from './bento-grid.jsx';
 import StaggeredMenu from './StaggeredMenu.jsx';
+
+const LazyRefractedText = lazy(() => import('./components/refracted-text.tsx').then(({ RefractedText }) => ({ default: RefractedText })));
 
 const calLink = 'priyanshu-kumar-wgwdko/15min';
 const calConfig = JSON.stringify({ layout: 'month_view', useSlotsViewOnSmallScreen: 'true' });
@@ -165,10 +167,105 @@ function PortfolioContent() {
   </div>;
 }
 
+function waitForHeroMedia() {
+  const video = document.querySelector('.hero-reel video');
+  if (!video || video.readyState >= 3 || video.error) return Promise.resolve();
+  return new Promise(resolve => {
+    let timer;
+    const finish = () => {
+      window.clearTimeout(timer);
+      video.removeEventListener('canplay', finish);
+      video.removeEventListener('error', finish);
+      resolve();
+    };
+    video.addEventListener('canplay', finish, { once: true });
+    video.addEventListener('error', finish, { once: true });
+    timer = window.setTimeout(finish, 1800);
+  });
+}
+
+function IntroLoader({ leaving }) {
+  return <div className={`intro-loader${leaving ? ' is-leaving' : ''}`} role="status" aria-label="Loading portfolio">
+    <div className="intro-loader__frame">
+      <Suspense fallback={<span className="intro-loader__fallback">Eminelleviz</span>}>
+        <LazyRefractedText
+          text="Eminelleviz"
+          theme="dark"
+          topColor="auto"
+          bottomColor="auto"
+          beamColor="auto"
+          spectrumWarmColor="auto"
+          spectrumMiddleColor="auto"
+          spectrumCoolColor="auto"
+          reveal
+          stagger={0.55}
+          liftDuration={1.75}
+          ease="power4.out"
+          beamFollowsLift={false}
+          animateBeam
+          openingDuration={9.2}
+          duration={17.8}
+          intensity={1.2}
+          dispersion={1.3}
+          colorIntensity={1.3}
+          beamPosition={0.52}
+          fixedBeam
+          paused={false}
+          cursorMovesBeam
+          fontSize="400px"
+          fontFamily="'ReactDrops Square Display', 'Arial Black', sans-serif"
+          fontWeight={900}
+          letterSpacing="normal"
+          extraBold={2.25}
+          fontHeight={80}
+          cornerRounding={1}
+        />
+      </Suspense>
+    </div>
+  </div>;
+}
+
 export default function App() {
+  const [introVisible, setIntroVisible] = useState(true);
+  const [introLeaving, setIntroLeaving] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = 'dark';
     document.documentElement.style.colorScheme = 'dark';
   }, []);
-  return <><div className="silk-backdrop" aria-hidden="true"><Silk color="#2791ff" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro dpr={1.5}/></div><PortfolioContent/></>;
+  useEffect(() => {
+    let active = true;
+    let readyTimer;
+    let exitTimer;
+    const started = performance.now();
+    const waitForFonts = document.fonts?.ready ?? Promise.resolve();
+    const loadIntro = async () => {
+      await Promise.all([
+        Promise.race([waitForFonts, new Promise(resolve => window.setTimeout(resolve, 1600))]),
+        waitForHeroMedia(),
+      ]);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (!active) return;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const minimumDuration = reducedMotion ? 280 : 2600;
+      readyTimer = window.setTimeout(() => {
+        if (!active) return;
+        setIntroLeaving(true);
+        exitTimer = window.setTimeout(() => setIntroVisible(false), reducedMotion ? 0 : 380);
+      }, Math.max(0, minimumDuration - (performance.now() - started)));
+    };
+    const onLoad = () => { void loadIntro(); };
+    if (document.readyState === 'complete') onLoad();
+    else window.addEventListener('load', onLoad, { once: true });
+    return () => {
+      active = false;
+      window.removeEventListener('load', onLoad);
+      window.clearTimeout(readyTimer);
+      window.clearTimeout(exitTimer);
+    };
+  }, []);
+  return <>
+    <div className="silk-backdrop" aria-hidden="true"><Silk color="#2791ff" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro dpr={1.5}/></div>
+    <div inert={introVisible} aria-hidden={introVisible || undefined}><PortfolioContent/></div>
+    {introVisible && <IntroLoader leaving={introLeaving}/>}
+  </>;
 }

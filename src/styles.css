@@ -157,3 +157,10 @@
 .clip-placeholder--vimeo .clip-number{top:14px;left:14px}
 .clip-placeholder--vimeo .clip-note{right:14px;bottom:14px;align-self:auto;font-size:.68rem}
 .clip-placeholder--vimeo-copy{background:linear-gradient(155deg,#101827,#07101b 62%,#17283a)}
+
+.intro-loader{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:clamp(24px,5vw,48px);overflow:hidden;background:var(--color-intro-surface);color:var(--color-ink);transition:opacity 380ms var(--ease-out)}
+.intro-loader.is-leaving{opacity:0;pointer-events:none}
+.intro-loader__frame{width:min(100%,1080px);container-type:inline-size}
+.intro-loader__frame .refracted-text{display:block;margin-inline:auto}
+.intro-loader__fallback{display:block;color:var(--color-ink);font-family:var(--font-heading);font-size:clamp(3rem,12vw,8rem);font-weight:900;letter-spacing:-1px;line-height:1;text-align:center}
+@media(prefers-reduced-motion:reduce){.intro-loader{transition:none}}

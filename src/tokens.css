@@ -1,5 +1,5 @@
 :root {
-  --color-black: #10100f;
+  --color-black: #10100f; --color-intro-surface: #050505;
   --color-foil-cream: #fff0ca; --color-foil-gold: #edb16c; --color-foil-copper: #d87842; --color-foil-rust: #a95531;
   --font-heading: "Inter", Arial, sans-serif;
   --font-hero: var(--font-heading);
