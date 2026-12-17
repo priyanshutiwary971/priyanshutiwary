@@ -64,7 +64,7 @@ const menuItems = [
 function SiteHeader() {
   return <header className="site-header" id="top">
     <a className="wordmark" href="#top" aria-label="Eminelleviz home"><span>Eminelleviz<span className="wordmark-dot">.</span></span><span className="wordmark-byline">By Priyanshu</span></a>
-    <StaggeredMenu items={menuItems} colors={['#8f482b', '#d87842', '#f3ae73']} position="right" displayItemNumbering/>
+    <StaggeredMenu items={menuItems} colors={['#12335a', '#1769b5', '#2791ff']} position="right" displayItemNumbering/>
   </header>;
 }
 
@@ -111,7 +111,7 @@ function PortfolioContent() {
         <section className="hero" aria-labelledby="hero-title">
           <SiteHeader/>
           <div className="hero-copy">
-            <h1 id="hero-title"><ShinyText text="Priyanshu Tiwary" color="#f3eee7" shineColor="var(--color-accent)" speed={3.4} delay={0.8} shineWidth={24} softness={0.82} glow={0.16} trigger="loop"/></h1>
+            <h1 id="hero-title"><ShinyText text="Priyanshu Tiwary" color="#f3eee7" shineColor="#9bd7ff" speed={3.4} delay={0.8} shineWidth={24} softness={0.82} glow={0.16} trigger="loop"/></h1>
             <p className="hero-description">Your Growth Partner for your personal brand!</p>
             <div className="hero-actions"><BookingLink className="hero-booking">Book a project call</BookingLink><a className="text-link" href="#showreel">Watch the showreel <span aria-hidden="true">↓</span></a></div>
             <div className="hero-proof"><span>5+ years editing</span><i/><span>500+ Fiverr orders</span><i/><span>5-star average</span></div>
@@ -126,11 +126,12 @@ function PortfolioContent() {
 
         <VerticalPortfolio/>
 
-        <section className="proof-section" aria-label="Experience and client record">
-          <div className="proof-lead"><p>Five years in the edit suite, with every frame shaped around the story it needs to tell.</p></div>
-          <div className="proof-stat"><strong><AnimatedMetric value={500} suffix="+" delay={0}/></strong><span>Fiverr orders</span></div>
-          <div className="proof-stat proof-bento"><strong><AnimatedMetric value={5} decimals={1} suffix="/5" delay={140}/></strong><span className="rating-stars" aria-label="5 out of 5 stars">★★★★★</span><span>Fiverr average rating</span></div>
-          <div className="proof-stat proof-bento"><strong className="proof-choice">✦ Fiverr’s Choice</strong><span>Seller recognition</span></div>
+        <section className="proof-section" aria-labelledby="proof-title">
+          <div className="proof-heading"><h2 id="proof-title">Badges earned</h2><p>Five years in the edit suite, with every frame shaped around the story it needs to tell.</p></div>
+          <article className="proof-stat proof-bento"><strong><AnimatedMetric value={5} suffix="+" delay={0}/></strong><span>Years editing</span></article>
+          <article className="proof-stat proof-bento"><strong><AnimatedMetric value={500} suffix="+" delay={80}/></strong><span>Fiverr orders</span></article>
+          <article className="proof-stat proof-bento"><strong><AnimatedMetric value={5} decimals={1} suffix="/5" delay={140}/></strong><span className="rating-stars" aria-label="5 out of 5 stars">★★★★★</span><span>Average rating</span></article>
+          <article className="proof-stat proof-bento"><strong className="proof-choice"><span aria-hidden="true">✦</span> Fiverr’s Choice</strong><span>Seller recognition</span></article>
         </section>
 
         <section className="services-section" id="services" aria-labelledby="services-title">
