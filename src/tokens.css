@@ -17,3 +17,15 @@
   --radius-card: 6px; --radius-media: 18px;
   --shadow-card: 0 1px 2px var(--color-black-soft); --shadow-card-hover: 0 10px 16px -10px var(--color-shadow-media); --color-status: #89a77d; --color-metal-light: #f4e6d0; --color-metal-mid: #bba98d; --color-metal-pale: #fff4df; --color-metal-deep: #a58e70; --color-metal-soft: #e6d7c0; --color-white-wash: rgb(255 255 255 / .28); --color-black-wash: rgb(0 0 0 / .18); --color-black-soft: rgb(0 0 0 / .12); --color-black-faint: rgb(0 0 0 / .04); --color-shadow-media: rgb(4 12 48 / .35); --color-media: #090909; --color-media-ink: #f3eee7; --color-media-bar: rgb(11 10 9 / .88); --color-shadow: rgb(0 0 0 / .28); --shadow-media: 0 26px 80px rgb(0 0 0 / .28);
 }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-intro-surface: #f4f7fb;
+  --color-paper: #eef4fb;
+  --color-paper-2: #e3ecf7;
+  --color-paper-3: #d6e4f4;
+  --color-ink: #0f172a;
+  --color-ink-2: #334155;
+  --color-muted: #475569;
+  --color-rule: rgb(15 23 42 / .14);
+}

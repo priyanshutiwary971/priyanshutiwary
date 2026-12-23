@@ -51,7 +51,6 @@ export function ReviewWall() {
     <section className="dh-rwall section-pad" id="clients" aria-labelledby="clients-title">
       <div className="dh-rwall-head">
         <div className="dh-rwall-title-block">
-          <span className="dh-rwall-kicker">From the Fiverr profile</span>
           <div className="dh-rwall-title-row">
             <h2 id="clients-title">Client feedback</h2>
             <div className="dh-rwall-rating" aria-label="5 out of 5 average across 346 Fiverr reviews">
@@ -72,7 +71,6 @@ export function ReviewWall() {
           ))}
         </ul>
       </div>
-      <p className="dh-rwall-note">A selection of feedback from completed video projects.</p>
     </section>
   );
 }

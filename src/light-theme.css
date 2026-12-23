@@ -1,0 +1,157 @@
+/* Complete light-theme surface, glass, and contrast overrides. */
+:root[data-theme="light"] body {
+  background: #edf3fa;
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .site-header .wordmark,
+:root[data-theme="light"] .hero h1,
+:root[data-theme="light"] .site-shell :is(h1, h2, h3),
+:root[data-theme="light"] .proof-heading h2,
+:root[data-theme="light"] .clientele-heading h2,
+:root[data-theme="light"] .dh-rwall h2 {
+  color: #0c1726;
+}
+
+:root[data-theme="light"] .hero h1 .shiny-text {
+  color: #0c1726;
+}
+
+:root[data-theme="light"] .hero-description,
+:root[data-theme="light"] .about-section div > p,
+:root[data-theme="light"] .clientele-heading p,
+:root[data-theme="light"] .proof-heading p {
+  color: #243447;
+  text-shadow: 0 2px 10px rgb(255 255 255 / .45);
+}
+
+:root[data-theme="light"] .hero-proof span {
+  border-color: rgb(15 23 42 / .22);
+  background: rgb(255 255 255 / .68);
+  color: #0f172a;
+  box-shadow: 0 2px 10px rgb(15 23 42 / .06);
+}
+
+:root[data-theme="light"] .text-link {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .about-lanyard-wrap {
+  border-top-color: rgb(15 23 42 / .42);
+}
+
+/* Light frosted glass cards: Badges, Clientele, Services, Reviews */
+:root[data-theme="light"] .proof-bento,
+:root[data-theme="light"] .clientele-card,
+:root[data-theme="light"] .dh-bgrid-card,
+:root[data-theme="light"] .dh-rwall-card,
+:root[data-theme="light"] .dh-rwall-rating {
+  border-color: rgb(15 23 42 / .12) !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / .82), rgb(232 241 252 / .72)) !important;
+  color: #0f172a !important;
+  box-shadow: 0 12px 32px rgb(15 35 64 / .1), inset 0 1px 0 rgb(255 255 255 / .9) !important;
+}
+
+:root[data-theme="light"] .clientele-card--feature {
+  border-color: rgb(0 102 255 / .24) !important;
+  background: linear-gradient(145deg, rgb(244 249 255 / .9), rgb(219 235 253 / .76)) !important;
+}
+
+:root[data-theme="light"] .proof-bento strong,
+:root[data-theme="light"] .proof-bento strong .proof-counter,
+:root[data-theme="light"] .clientele-card__top h3,
+:root[data-theme="light"] .dh-bgrid-card h3,
+:root[data-theme="light"] .dh-rwall-rating strong {
+  color: #0c1726 !important;
+}
+
+:root[data-theme="light"] .proof-bento > span,
+:root[data-theme="light"] .clientele-card__top div > span,
+:root[data-theme="light"] .clientele-card__body p,
+:root[data-theme="light"] .dh-bgrid-card p,
+:root[data-theme="light"] .dh-bgrid-number,
+:root[data-theme="light"] .dh-rwall-platform,
+:root[data-theme="light"] .dh-rwall-rating > span:last-child,
+:root[data-theme="light"] .dh-rwall-rating strong small {
+  color: #3d5066 !important;
+}
+
+:root[data-theme="light"] .dh-rwall-text {
+  color: #162436 !important;
+}
+
+:root[data-theme="light"] .proof-bento .rating-stars,
+:root[data-theme="light"] .dh-rwall-stars,
+:root[data-theme="light"] .dh-rwall-rating-stars {
+  color: #118a4e !important;
+}
+
+:root[data-theme="light"] .proof-bento .proof-choice {
+  color: #0f683d !important;
+  background: rgb(25 135 84 / .14) !important;
+  border-color: rgb(17 138 78 / .34) !important;
+}
+
+:root[data-theme="light"] .proof-bento .proof-choice span {
+  color: #118a4e !important;
+}
+
+:root[data-theme="light"] .clientele-quote-mark {
+  color: rgb(0 102 255 / .12);
+}
+
+:root[data-theme="light"] .dh-bgrid-art {
+  border-color: rgb(15 23 42 / .09);
+  background: linear-gradient(145deg, rgb(255 255 255 / .7), rgb(219 234 252 / .6));
+}
+
+:root[data-theme="light"] .dh-bgrid-timeline {
+  color: #46617d;
+}
+
+:root[data-theme="light"] .dh-bgrid-timeline > div {
+  background: rgb(15 40 72 / .08);
+}
+
+:root[data-theme="light"] .dh-bgrid-card .service-icon,
+:root[data-theme="light"] .dh-bgrid-card-head {
+  color: #0066ff;
+}
+
+/* Rail edge blur gradients in light mode */
+:root[data-theme="light"] .clip-rail-wrap::before {
+  background: linear-gradient(90deg, rgb(237 243 250 / .9) 0%, rgb(237 243 250 / .32) 52%, transparent 100%);
+}
+
+:root[data-theme="light"] .clip-rail-wrap::after {
+  background: linear-gradient(270deg, rgb(237 243 250 / .9) 0%, rgb(237 243 250 / .32) 52%, transparent 100%);
+}
+
+:root[data-theme="light"] .clip-rail-btn {
+  color: #fff;
+}
+
+/* Slide-out menu panel in light mode */
+:root[data-theme="light"] .sm-panel {
+  background: #f4f8fd;
+  border-left-color: rgb(15 23 42 / .12);
+}
+
+:root[data-theme="light"] .sm-panel-item {
+  color: #0f172a;
+}
+
+/* Footer keeps rich electric-blue deep aesthetic for strong anchor contrast */
+:root[data-theme="light"] .dh-footer-panel {
+  color: #f3f7fb;
+  border-top-color: rgb(0 102 255 / .28);
+}
+
+:root[data-theme="light"] .dh-footer :is(h2, a) {
+  color: inherit;
+}
+
+:root[data-theme="light"] .dh-footer h2,
+:root[data-theme="light"] .dh-footer-wordmark {
+  color: #fff;
+}

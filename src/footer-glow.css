@@ -1,6 +1,7 @@
 .dh-footer {
   container-type: inline-size;
-  padding: 0 0 8px;
+  padding: 0;
+  margin: 0;
   color: var(--color-ink);
   font-family: inherit;
   font-size: var(--text-sm);
@@ -8,7 +9,7 @@
 }
 
 .dh-footer-panel {
-  --footer-glow: var(--color-accent);
+  --footer-glow: #0066ff;
   position: relative;
   left: calc(50% - 50vw);
   width: 100vw;
@@ -16,12 +17,14 @@
   margin: 0;
   padding: 0 max(var(--gutter), calc((100vw - 1120px) / 2));
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / .1);
+  border: 0;
+  border-top: 1px solid rgb(39 145 255 / .22);
   border-radius: 0;
   background:
-    radial-gradient(72% 70% at 48% 115%, color-mix(in srgb, var(--footer-glow) 56%, transparent), transparent 74%),
-    #11100f;
-  box-shadow: 0 24px 70px rgb(0 0 0 / .22);
+    radial-gradient(72% 72% at 50% 118%, color-mix(in srgb, var(--footer-glow) 62%, transparent), transparent 74%),
+    radial-gradient(48% 55% at 50% 108%, rgb(39 145 255 / .24), transparent 70%),
+    #0b111b;
+  box-shadow: 0 24px 70px rgb(0 0 0 / .28);
 }
 
 .dh-footer :is(h2, h3, p) { margin: 0; }
@@ -31,8 +34,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
-  padding-block: clamp(36px, 5vw, 64px);
+  gap: 24px;
+  padding-block: clamp(22px, 3vw, 34px);
 }
 
 .dh-footer-pitch-copy { max-width: 52ch; }
@@ -47,19 +50,20 @@
 
 .dh-footer h2 {
   color: #fff;
-  font-size: clamp(2rem, 4.2vw, 3.4rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -.035em;
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.02 !important;
+  letter-spacing: 0 !important;
   text-wrap: balance;
 }
 
 .dh-footer-pitch-copy p {
   max-width: 54ch;
-  margin-top: 14px;
+  margin-top: 8px;
   color: rgb(255 255 255 / .72);
-  font-size: var(--text-md);
-  line-height: 1.5;
+  font-size: var(--text-sm);
+  line-height: 1.45;
 }
 
 .dh-footer-actions {
@@ -87,13 +91,13 @@
   transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.dh-footer-secondary span { color: #edaa72; }
+.dh-footer-secondary span { color: #74baff; }
 
 .dh-footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 160px 190px;
-  gap: 32px;
-  padding-block: 32px 40px;
+  grid-template-columns: minmax(0, 1fr) 150px 180px;
+  gap: 24px;
+  padding-block: 18px 20px;
   border-top: 1px solid rgb(255 255 255 / .1);
 }
 
@@ -112,7 +116,7 @@
   letter-spacing: -.02em;
 }
 
-.dh-footer-wordmark span { color: var(--color-accent); }
+.dh-footer-wordmark span { color: #2791ff; }
 
 .dh-footer-brand p {
   margin-top: 2px;
@@ -141,16 +145,33 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding-block: 16px 24px;
+  gap: 16px;
+  padding-block: 12px 14px;
   border-top: 1px solid rgb(255 255 255 / .1);
   color: rgb(255 255 255 / .52);
   font-size: .72rem;
 }
 
+.dh-footer-credits {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.dh-footer-credit-dot {
+  color: #2791ff;
+}
+
+.dh-footer-dev {
+  color: rgb(236 244 255 / .92);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
 .dh-footer-base small { font-size: inherit; }
 .dh-footer-base a { color: rgb(255 255 255 / .78); }
-.dh-footer :is(a, button):focus-visible { outline: 2px solid #f3ae73; outline-offset: 3px; }
+.dh-footer :is(a, button):focus-visible { outline: 2px solid #2791ff; outline-offset: 3px; }
 
 @media (hover: hover) {
   .dh-footer-secondary:hover { border-color: rgb(255 255 255 / .3); background: rgb(255 255 255 / .12); }

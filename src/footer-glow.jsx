@@ -6,9 +6,8 @@ export function FooterGlow({ action }) {
       <div className="dh-footer-panel">
         <section className="dh-footer-pitch" aria-labelledby="footer-pitch-title">
           <div className="dh-footer-pitch-copy">
-            <span className="dh-footer-eyebrow">Eminelleviz · New Delhi, India</span>
             <h2 id="footer-pitch-title">Want to work with me?</h2>
-            <p>Tell me what you’re making. We can talk through the edit on a 15-minute call.</p>
+            <p>Let’s turn your content into a brand people remember.</p>
           </div>
           <div className="dh-footer-actions">
             {action}
@@ -19,7 +18,7 @@ export function FooterGlow({ action }) {
         <div className="dh-footer-grid">
           <div className="dh-footer-brand">
             <a className="dh-footer-wordmark" href="#top" aria-label="Eminelleviz, by Priyanshu Tiwary">Eminelleviz<span>.</span></a>
-            <p>By Priyanshu Tiwary<br />Video editor and filmmaker in New Delhi.</p>
+            <p>By Priyanshu Tiwary<br />Video Architect Based out of India 🇮🇳</p>
           </div>
           <nav className="dh-footer-column" aria-label="Explore the portfolio">
             <h3>Explore</h3>
@@ -37,7 +36,11 @@ export function FooterGlow({ action }) {
         </div>
 
         <div className="dh-footer-base">
-          <small>© {new Date().getFullYear()} Eminelleviz</small>
+          <div className="dh-footer-credits">
+            <small>© {new Date().getFullYear()} Eminelleviz</small>
+            <span className="dh-footer-credit-dot" aria-hidden="true">·</span>
+            <small>Landing page tastefully developed by <span className="dh-footer-dev">AFTRVOID</span></small>
+          </div>
           <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

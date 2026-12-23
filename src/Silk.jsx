@@ -276,8 +276,7 @@ const Silk = ({
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
-      stencil: false,
-      powerPreference: 'high-performance'
+      stencil: false
     });
     if (!container || !canvas || !gl) return undefined;
 
