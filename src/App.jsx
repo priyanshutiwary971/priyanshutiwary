@@ -154,6 +154,7 @@ const verticalClips = [
 
 function IphoneReelModal({ clip, onClose, onPrev, onNext }) {
   const iframeRef = useRef(null);
+  const revealTimerRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(0.85);
@@ -165,8 +166,15 @@ function IphoneReelModal({ clip, onClose, onPrev, onNext }) {
   };
 
   useEffect(() => {
+    window.clearTimeout(revealTimerRef.current);
     setLoaded(false);
+    return () => window.clearTimeout(revealTimerRef.current);
   }, [clip.id]);
+
+  const handleFrameLoad = () => {
+    window.clearTimeout(revealTimerRef.current);
+    revealTimerRef.current = window.setTimeout(() => setLoaded(true), 650);
+  };
 
   useEffect(() => {
     if (!loaded) return;
@@ -227,7 +235,7 @@ function IphoneReelModal({ clip, onClose, onPrev, onNext }) {
                 title={clip.title}
                 allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
-                onLoad={() => setLoaded(true)}
+                onLoad={handleFrameLoad}
                 allowFullScreen
               />
             </div>
@@ -275,6 +283,7 @@ function IphoneReelModal({ clip, onClose, onPrev, onNext }) {
 
 function VimeoClipCard({ clip, railRef, isMobile, onOpen }) {
   const cardRef = useRef(null);
+  const revealTimerRef = useRef(null);
   const [inView, setInView] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -286,13 +295,24 @@ function VimeoClipCard({ clip, railRef, isMobile, onOpen }) {
       ([entry]) => {
         const visible = entry.isIntersecting;
         setInView(visible);
-        if (!visible) setLoaded(false);
+        if (!visible) {
+          window.clearTimeout(revealTimerRef.current);
+          setLoaded(false);
+        }
       },
       { root, rootMargin: '0px 80px 0px 80px', threshold: 0.08 },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(revealTimerRef.current);
+    };
   }, [railRef, isMobile]);
+
+  const handleFrameLoad = () => {
+    window.clearTimeout(revealTimerRef.current);
+    revealTimerRef.current = window.setTimeout(() => setLoaded(true), 850);
+  };
 
   const shouldMountPlayer = !isMobile && inView;
 
@@ -307,12 +327,12 @@ function VimeoClipCard({ clip, railRef, isMobile, onOpen }) {
         <div className="clip-skeleton" aria-hidden="true" />
         {shouldMountPlayer && (
           <iframe
-            src={`https://player.vimeo.com/video/${clip.vimeoId}?background=1&autoplay=1&muted=1&loop=1&playsinline=1&controls=0&title=0&byline=0&portrait=0&autopause=0&app_id=58479`}
+            src={`https://player.vimeo.com/video/${clip.vimeoId}?background=1&autoplay=1&muted=1&loop=1&playsinline=1&controls=0&title=0&byline=0&portrait=0&autopause=0&dnt=1&app_id=58479`}
             title={clip.title}
             allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             loading="lazy"
-            onLoad={() => setLoaded(true)}
+            onLoad={handleFrameLoad}
             allowFullScreen
           />
         )}

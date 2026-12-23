@@ -175,7 +175,7 @@
 .clip-skeleton{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 30% 22%,color-mix(in srgb,var(--clip-accent,var(--reel-accent,#2791ff)) 46%,transparent),transparent 62%),radial-gradient(circle at 74% 82%,color-mix(in srgb,var(--clip-accent,var(--reel-accent,#2791ff)) 28%,transparent),transparent 64%),linear-gradient(115deg,#090f1a 15%,color-mix(in srgb,var(--clip-accent,var(--reel-accent,#2791ff)) 20%,#0d1729) 50%,#090f1a 85%);background-size:220% 220%;animation:clip-shimmer 2.4s ease-in-out infinite;opacity:1;transition:opacity 420ms ease}
 .clip-placeholder--vimeo.is-loaded .clip-skeleton,.reel-modal__phone.is-loaded .clip-skeleton{opacity:0;pointer-events:none}
 @keyframes clip-shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.clip-player iframe{position:absolute;top:50%;left:50%;z-index:2;display:block;width:106%;height:106%;border:0;transform:translate(-50%,-50%);background:transparent;opacity:0;transition:opacity 420ms ease;pointer-events:none}
+.clip-player iframe{position:absolute;top:50%;left:50%;z-index:2;display:block;width:106%;height:106%;border:0;transform:translate(-50%,-50%);background:#080c14;color-scheme:dark;opacity:0;transition:opacity 480ms ease;pointer-events:none}
 .clip-placeholder--vimeo.is-loaded .clip-player iframe{opacity:1}
 .clip-placeholder--vimeo::before{z-index:4;inset:0;border:1px solid rgb(255 255 255 / .12);border-radius:inherit}
 .clip-open-overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer;color:#fff}
@@ -199,7 +199,7 @@
 .reel-modal__phone{position:relative;height:min(78vh,740px);aspect-ratio:1007/2000;filter:drop-shadow(0 30px 70px rgb(0 0 0 / .65)) drop-shadow(0 0 42px color-mix(in srgb,var(--reel-accent,#2791ff) 28%,transparent));animation:reel-phone-in 320ms var(--ease-out) both}
 @keyframes reel-phone-in{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
 .reel-modal__screen{position:absolute;inset:calc(2.2% + 3px) calc(4.8% + 3px);overflow:hidden;border-radius:12% / 6%;background:#060a12;z-index:1}
-.reel-modal__screen iframe{position:absolute;top:50%;left:50%;z-index:2;width:118%;height:118%;border:0;transform:translate(-50%,-50%);opacity:0;transition:opacity 360ms ease}
+.reel-modal__screen iframe{position:absolute;top:50%;left:50%;z-index:2;width:118%;height:118%;border:0;transform:translate(-50%,-50%);background:#060a12;color-scheme:dark;opacity:0;transition:opacity 420ms ease}
 .reel-modal__phone.is-loaded .reel-modal__screen iframe{opacity:1}
 .reel-modal__bezel{position:relative;z-index:3;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;user-select:none}
 .reel-modal__audio{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid rgb(255 255 255 / .18);border-radius:999px;background:rgb(10 16 28 / .72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 28px rgb(0 0 0 / .32)}

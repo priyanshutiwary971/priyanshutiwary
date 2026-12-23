@@ -19,29 +19,6 @@ Personal portfolio and showcase website for **Priyanshu Tiwary**, Video Architec
 - **WebGL2** (Silk backdrop)
 - **Cal.com Embed React**
 
-## Run Locally
-
-Requires Node.js 18 or newer.
-
-```sh
-pnpm install
-pnpm dev
-```
-
-Build and preview production output:
-
-```sh
-pnpm build
-pnpm preview
-```
-
-## Updating Content & Media
-
-- Page copy, clientele, reel IDs, and Cal.com booking link: `src/App.jsx`
-- Theme tokens and light-mode overrides: `src/tokens.css`, `src/styles.css`, and `src/light-theme.css`
-- Portfolio imagery & mockup assets: `public/`
-- Hero showreel video: update `showreel` in `src/App.jsx` (recommended: 4–8 MB H.264/MP4 with `-movflags +faststart` served with `Content-Type: video/mp4` for instant mobile playback).
-
 ## Credits
 
 Landing page redesign, performance audit, and development by **AFTRVOID** (Aryan Sharma).
