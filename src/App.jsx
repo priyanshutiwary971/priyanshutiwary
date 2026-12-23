@@ -173,7 +173,7 @@ function IphoneReelModal({ clip, onClose, onPrev, onNext }) {
 
   const handleFrameLoad = () => {
     window.clearTimeout(revealTimerRef.current);
-    revealTimerRef.current = window.setTimeout(() => setLoaded(true), 650);
+    revealTimerRef.current = window.setTimeout(() => setLoaded(true), 1150);
   };
 
   useEffect(() => {
@@ -311,7 +311,7 @@ function VimeoClipCard({ clip, railRef, isMobile, onOpen }) {
 
   const handleFrameLoad = () => {
     window.clearTimeout(revealTimerRef.current);
-    revealTimerRef.current = window.setTimeout(() => setLoaded(true), 850);
+    revealTimerRef.current = window.setTimeout(() => setLoaded(true), 1350);
   };
 
   const shouldMountPlayer = !isMobile && inView;
