@@ -243,11 +243,12 @@
 .sm-panel-location { margin: 42px 0 0; color: var(--color-muted); font-size: var(--text-sm); }
 
 @media (max-width: 760px) {
-  .site-header { min-height: 72px; }
+  .site-header { min-height: 60px; }
   .sm-prelayers { width: 100%; }
-  .sm-panel { width: 100%; padding-inline: var(--gutter); }
-  .sm-panel-item { font-size: clamp(2.5rem, 11vw, 4.5rem); }
-  .sm-toggle { min-height: 42px; padding-inline: 12px; }
+  .sm-panel { width: 100%; padding-inline: 24px; padding-top: 96px; }
+  .sm-panel-item { font-size: clamp(2rem, 9.5vw, 3.6rem); }
+  .sm-toggle { min-height: 36px; padding: 0 13px; gap: 8px; font-size: .76rem; }
+  .theme-toggle-btn { width: 36px; height: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

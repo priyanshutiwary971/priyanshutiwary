@@ -590,14 +590,14 @@ function IntroLoader({ leaving, isMobile, theme }) {
       <div className="intro-loader__brand">
         <ParticleText
           text="Eminelleviz"
-          particleSize={isMobile ? 2.5 : 3}
-          density={isMobile ? 6 : 5}
+          particleSize={isMobile ? 2 : 3}
+          density={isMobile ? 4 : 5}
           color={isLight ? '#0f172a' : '#f3eee7'}
           highlightColor={isLight ? '#0030ff' : '#2791ff'}
           highlightMode="motion"
           shape="square"
           intro="scan"
-          scatter={120}
+          scatter={isMobile ? 72 : 120}
           gatherDuration={2400}
           stagger={300}
           clickBurst={false}
@@ -606,7 +606,7 @@ function IntroLoader({ leaving, isMobile, theme }) {
           repelRadius={90}
           idleDrift={0}
           trigger="mount"
-          fontSize="clamp(2.8rem, 11vw, 7.5rem)"
+          fontSize={isMobile ? 'clamp(2.4rem, 12vw, 3.6rem)' : 'clamp(2.8rem, 11vw, 7.5rem)'}
           fontWeight={800}
           fontFamily="'Inter', Arial, sans-serif"
           glow={!isMobile}
