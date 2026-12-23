@@ -281,57 +281,37 @@ function IphoneReelModal({ clip, onClose, onPrev, onNext }) {
   );
 }
 
-function VimeoClipCard({ clip, railRef, isMobile, onOpen }) {
-  const cardRef = useRef(null);
+function VimeoClipCard({ clip, isMobile, shouldMount, onOpen }) {
   const revealTimerRef = useRef(null);
-  const [inView, setInView] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const el = cardRef.current;
-    const root = railRef.current;
-    if (!el || !root || isMobile) return undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const visible = entry.isIntersecting;
-        setInView(visible);
-        if (!visible) {
-          window.clearTimeout(revealTimerRef.current);
-          setLoaded(false);
-        }
-      },
-      { root, rootMargin: '0px 80px 0px 80px', threshold: 0.08 },
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
+    if (!shouldMount) {
       window.clearTimeout(revealTimerRef.current);
-    };
-  }, [railRef, isMobile]);
+      setLoaded(false);
+    }
+    return () => window.clearTimeout(revealTimerRef.current);
+  }, [shouldMount]);
 
   const handleFrameLoad = () => {
     window.clearTimeout(revealTimerRef.current);
-    revealTimerRef.current = window.setTimeout(() => setLoaded(true), 1350);
+    revealTimerRef.current = window.setTimeout(() => setLoaded(true), isMobile ? 900 : 1100);
   };
-
-  const shouldMountPlayer = !isMobile && inView;
 
   return (
     <article
-      ref={cardRef}
-      className={`clip-placeholder clip-placeholder--vimeo${shouldMountPlayer ? ' is-playing' : ''}${loaded ? ' is-loaded' : ''}`}
+      className={`clip-placeholder clip-placeholder--vimeo${shouldMount ? ' is-playing' : ''}${loaded ? ' is-loaded' : ''}`}
       style={{ '--clip-accent': clip.color }}
       aria-label={clip.title}
     >
       <div className="clip-player">
         <div className="clip-skeleton" aria-hidden="true" />
-        {shouldMountPlayer && (
+        {shouldMount && (
           <iframe
             src={`https://player.vimeo.com/video/${clip.vimeoId}?background=1&autoplay=1&muted=1&loop=1&playsinline=1&controls=0&title=0&byline=0&portrait=0&autopause=0&dnt=1&app_id=58479`}
             title={clip.title}
             allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
-            loading="lazy"
             onLoad={handleFrameLoad}
             allowFullScreen
           />
@@ -356,19 +336,44 @@ function VerticalPortfolio({ isMobile }) {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const [visibleRange, setVisibleRange] = useState(() => ({ start: 0, end: isMobile ? 2 : 6 }));
 
   const updateScrollHints = () => {
     const el = rail.current;
     if (!el) return;
     setCanScrollLeft(el.scrollLeft > 4);
     setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+
+    // Compute which cards are visible in the rail and cap active Vimeo iframes
+    // to 3 at a time on mobile so phone hardware decoders never choke.
+    const cards = el.querySelectorAll('.clip-placeholder');
+    if (!cards.length) return;
+    const viewLeft = el.scrollLeft;
+    const viewRight = viewLeft + el.clientWidth;
+    let first = -1;
+    let last = -1;
+    cards.forEach((card, index) => {
+      const left = card.offsetLeft;
+      const right = left + card.offsetWidth;
+      if (right > viewLeft + 8 && left < viewRight - 8) {
+        if (first === -1) first = index;
+        last = index;
+      }
+    });
+    if (first === -1) {
+      first = 0;
+      last = Math.min(verticalClips.length - 1, isMobile ? 2 : 5);
+    }
+    const maxConcurrent = isMobile ? 3 : 8;
+    const cappedLast = Math.min(last, first + maxConcurrent - 1);
+    setVisibleRange(prev => (prev.start === first && prev.end === cappedLast ? prev : { start: first, end: cappedLast }));
   };
 
   useEffect(() => {
     updateScrollHints();
     window.addEventListener('resize', updateScrollHints);
     return () => window.removeEventListener('resize', updateScrollHints);
-  }, []);
+  }, [isMobile]);
 
   const onPointerDown = event => {
     if (event.pointerType === 'touch' || event.button !== 0) return;
@@ -431,12 +436,12 @@ function VerticalPortfolio({ isMobile }) {
         aria-label="Drag or swipe through portrait showreels"
       >
         <div className="clip-track">
-          {verticalClips.map(clip => (
+          {verticalClips.map((clip, index) => (
             <VimeoClipCard
               key={clip.id}
               clip={clip}
-              railRef={rail}
               isMobile={isMobile}
+              shouldMount={selectedIndex === null && index >= visibleRange.start && index <= visibleRange.end}
               onOpen={handleOpen}
             />
           ))}
